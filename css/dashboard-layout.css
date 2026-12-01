@@ -64,3 +64,12 @@ body:not(.light) #tab-overview { --ov-ok: #3fb950; --ov-watch: #e3b341; --ov-ale
   #tab-overview { padding: var(--space-3); }
   #tab-overview .ov-market { margin-left: 0; }
 }
+
+/* 首頁頂部：極端狀態儀表板快速入口 */
+#tab-overview .ov-quick { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0 10px; padding: 10px 14px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; color: inherit; text-decoration: none; background: var(--panel); }
+#tab-overview .ov-quick:hover { border-color: var(--accent); }
+#tab-overview .ov-quick b { font-size: 15px; }
+#tab-overview .ov-quick #overview-quick-info { flex: 1; min-width: 0; font-size: 13px; }
+#tab-overview .ov-quick.ov-lv-ok { border-left-color: var(--ov-ok); }
+#tab-overview .ov-quick.ov-lv-watch { border-left-color: var(--ov-watch); }
+#tab-overview .ov-quick.ov-lv-alert { border-left-color: var(--ov-alert); }

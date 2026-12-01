@@ -586,3 +586,15 @@ test('data check: 2026-11-06 long-line gaps and drawdown match the reference', {
   assert.ok(t.every(x => x.lines.every(l => l.dir === 1)));
   assert.equal(Math.round(t[0].triangle[0].px), 31010);
 });
+
+test('vixTermEvents：連續 ≥ 2 日 > 1 才算倒掛，收回 ≤ 1 第一天標箭頭；單日 > 1 不算', () => {
+  const dates = ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08'];
+  const close = [0.95, 1.02, 0.98, 1.05, 1.10, 1.01, 0.99, 1.03];
+  const ev = N.vixTermEvents({ dates, close });
+  assert.deepEqual(ev.arrows, ['d07']);
+  assert.equal(ev.spans.length, 1);
+  assert.deepEqual([ev.spans[0].from, ev.spans[0].to, ev.spans[0].days, ev.spans[0].peak], ['d04', 'd06', 3, 1.10]);
+  const open = N.vixTermEvents({ dates: dates.slice(0, 6), close: close.slice(0, 6) });
+  assert.equal(open.spans[0].to, null);
+  assert.deepEqual(open.arrows, []);
+});

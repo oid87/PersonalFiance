@@ -38,12 +38,12 @@ const HELP = {
 // count＝家數、days＝天數（這兩種不畫均線）。
 export const CARD_GROUPS = [
   { group: 'A', title: '國際股市', cards: [['SOX', '費半', 'sox'], ['NDX', '那斯達克', 'ndx'], ['SPX', 'S&P 500', 'spx'], ['US_BREADTH20', 'S&P 500 寬度', null, 'ratio'], ['US_MARGIN', '美股融資餘額', null, 'usmargin'], ['KOSPI', '韓股', 'kospi']] },
-  { group: 'B', title: '金融市場', cards: [['US10Y', '美債 10Y', 'us10y', 'yield'], ['DXY', '美元指數', 'dxy'], ['GOLD', '黃金', 'gold'], ['OIL', '布蘭特原油', 'oil'], ['VIX', 'VIX', 'vix'], ['VXN', 'VXN'], ['FG', '恐懼貪婪', null, 'score'], ['BTC', '比特幣']] },
+  { group: 'B', title: '金融市場', cards: [['US10Y', '美債 10Y', 'us10y', 'yield'], ['DXY', '美元指數', 'dxy'], ['GOLD', '黃金', 'gold'], ['OIL', '布蘭特原油', 'oil'], ['VIX', 'VIX', 'vix'], ['VIX_TERM', 'VIX 期限結構', null, 'term'], ['VXN', 'VXN'], ['FG', '恐懼貪婪', null, 'score'], ['BTC', '比特幣']] },
   { group: 'C', title: '台股內部', cards: [['TWII', '加權'], ['TWOII', '櫃買', 'otc'], ['MARGIN', '上市融資維持率', 'margin', 'ratio'], ['MARGIN_OTC', '上櫃融資維持率', 'margin', 'ratio'], ['BREADTH_PCT', '台股市場廣度', 'breadth', 'ratio'], ['LIMIT_DOWN', '跌停家數', null, 'count'], ['NO_OBS', '無觀察類股', null, 'days']] },
   { group: null, title: '參考（不計分）', cards: [['N225', '日經 225'], ['HSI', '恆生'], ['SSE', '上證'], ['STOXX50E', '歐股 50'], ['US2Y', '美債 2Y', null, 'yield'], ['US_BREADTH', '美股市場廣度', null, 'ratio'], ['MARGIN_DIST', '個股維持率 <150%', null, 'ratio']] },
 ];
 // 卡片上的英文代號（實際用的標的；指標類用通用簡稱）
-export const TICKERS = { SOX: '^SOX', NDX: 'QQQ', SPX: 'VOO', US_MARGIN: 'FINRA', KOSPI: 'KOSPI', US10Y: 'US10Y', DXY: 'DXY', GOLD: 'GC=F', OIL: 'BZ=F', VIX: 'VIX', VXN: 'VXN',
+export const TICKERS = { SOX: '^SOX', NDX: 'QQQ', SPX: 'VOO', US_MARGIN: 'FINRA', KOSPI: 'KOSPI', US10Y: 'US10Y', DXY: 'DXY', GOLD: 'GC=F', OIL: 'BZ=F', VIX: 'VIX', VIX_TERM: 'VIX/VIX3M', VXN: 'VXN',
   FG: 'F&G', BTC: 'BTC', TWII: 'TAIEX', TWOII: 'TPEX', MARGIN: 'TWSE', MARGIN_OTC: 'TPEX', BREADTH_PCT: 'TW Breadth', US_BREADTH: 'SPY', US_BREADTH20: '20MA', LIMIT_DOWN: 'TWSE+TPEx', NO_OBS: 'TWSE+TPEx', MARGIN_DIST: '非ETF',
   N225: 'N225', HSI: 'HSI', SSE: 'SSE', STOXX50E: 'SX5E', US2Y: 'US2Y' };
 const CARD_BY_SERIES = new Map(CARD_GROUPS.flatMap(g => g.cards.map(c => [c[0], c])));
@@ -59,6 +59,7 @@ export const REASONS = {
   GOLD: '要分兩種：恐慌型急漲（同時 VIX 偏高）是避險需求；通膨型的緩漲不算風險訊號。',
   OIL: '雙面訊號：急漲推升通膨與成本，急跌可能代表需求轉弱。',
   VIX: '美股的恐慌溫度計。20 以上開始不安、30–40 恐慌，也是轉機觀察的工具。',
+  VIX_TERM: 'VIX（30 天）除以 VIX3M（3 個月）。平常 < 1（遠月比較貴、市場平靜），0.9–1 是趨平；> 1＝倒掛，代表市場覺得接下來 30 天比之後 3 個月更危險，是短線恐慌。連續 2 個交易日收盤 > 1 才算「真的倒掛」（紅），之後第一天收回 1 以下標綠箭頭＝倒掛解除，常出現在恐慌退潮、反彈初段，但不保證是底部。只顯示，不計分。資料：CBOE 官方收盤。',
   VXN: '那斯達克版的 VIX，看科技股的恐慌程度，比 VIX 更貼近台股電子股。',
   FG: 'CNN 恐懼貪婪指數，0 極度恐懼～100 極度貪婪，用 7 個美股指標合成。低於 25 是「現金為王」判斷用的恐慌門檻。',
   BTC: '投機資金與流動性的溫度計，也是「現金為王」判斷的四檔之一。',
@@ -244,6 +245,7 @@ function sparkline(q, noMa = false) {
 function quoteCard([id, name, sigId, kind = 'px'], now) {
   if (id === 'US_MARGIN') return usMarginCard(name);
   if (id === 'US_BREADTH20') return spxBreadthCard(name, now);
+  if (id === 'VIX_TERM') return vixTermCard(name, now);
   const q = N.quote(ctx.s[id], now.date, { mas: MAS });
   const sig = sigId ? now.signals.find(s => s.id === sigId) : null;
   let state = sig?.state || null;
@@ -307,6 +309,95 @@ function spxBreadthCard(name, now) {
   BW_LINES.forEach(([t, c], i) => foot.append(node('span', `${t}`, { style: `color:${c};font-weight:600` }), i < 3 ? '/' : '%'));
   el.append(foot);
   return el;
+}
+
+// ── VIX／VIX3M 期限結構（不計分）：近 9 個月比值＋VOO；連續 2 日 > 1 塗紅、解除標綠箭頭 ─────
+const VT_STATE = { inv: ['倒掛', 'nonnormal-down'], inv1: ['倒掛第 1 天', 'nonnormal-down'], cleared: ['剛解除倒掛', 'nonnormal-vt-ok'], flat: ['趨平', ''], normal: ['正常', ''] };
+const VT_RED = '#f85149', VT_GREEN = '#3fb950';
+function vooRows(from, to) {
+  const spx = ctx.s.SPX;
+  return spx ? spx.dates.map((d, i) => [d, spx.close[i]]).filter(([d, c]) => d >= from && d <= to && finite(c)) : [];
+}
+function vixTermCard(name, now) {
+  const q = N.quote(ctx.s.VIX_TERM, now.date, { mas: [] }), st = N.vixTermState(ctx.s.VIX_TERM, now.date);
+  const el = node('article', null, { class: `nonnormal-q${q && !q.stale ? '' : ' nonnormal-q--na'}`, 'data-series': 'VIX_TERM', tabindex: '0', role: 'button', 'aria-haspopup': 'dialog', 'aria-label': `${name}：開啟大圖與說明` });
+  el.title = '點兩下：大圖與說明';
+  const head = node('div', null, { class: 'nonnormal-q-head' }), title = node('span', null, { class: 'nonnormal-q-title' });
+  title.append(node('span', name, { class: 'nonnormal-q-name' }), node('span', TICKERS.VIX_TERM, { class: 'nonnormal-q-tk' }));
+  head.append(title, node('span', 'ⓘ', { class: 'nonnormal-q-hint', 'aria-hidden': 'true' }));
+  el.append(head);
+  if (!q || !st) { el.append(node('div', '—', { class: 'nonnormal-q-val' }), node('p', '尚無資料', { class: 'nonnormal-q-foot' })); return el; }
+  const [label, cls] = VT_STATE[st.key];
+  if (st.key === 'inv' || st.key === 'inv1') { el.classList.add('nonnormal-q--on'); head.append(node('span', label, { class: 'nonnormal-q-flag' })); }
+  else if (st.key === 'cleared') head.append(node('span', '▲ 解除', { class: 'nonnormal-q-flag', style: `background:${VT_GREEN}` }));
+  el.append(node('div', q.last.toFixed(4), { class: 'nonnormal-q-val ' + (q.last > 1 ? 'nonnormal-down' : '') }),
+    node('div', `${q.chg >= 0 ? '+' : ''}${q.chg.toFixed(4)}`, { class: 'nonnormal-q-chg ' + dirClass(q.chg) }));
+  // 迷你圖：比值（自己縮放，倒掛段紅）＋ VOO 正規化（灰）；虛線 1.0
+  const W = 120, H = 40, t0 = Date.parse(q.from), t1 = Date.parse(q.dates.at(-1)), span = t1 - t0 || 1;
+  const x = d => (Date.parse(d) - t0) / span * W;
+  const vals = q.close.filter(finite), lo = Math.min(...vals, 0.85), hi = Math.max(...vals, 1.02);
+  const yr = v => H - 2 - (v - lo) / (hi - lo || 1) * (H - 4);
+  const voo = vooRows(q.from, q.dates.at(-1)), vlo = Math.min(...voo.map(r => r[1])), vhi = Math.max(...voo.map(r => r[1]));
+  const yv = v => H - 2 - (v - vlo) / (vhi - vlo || 1) * (H - 4);
+  const svg = document.createElementNS(SVG, 'svg');
+  for (const [k, val] of [['viewBox', `0 0 ${W} ${H}`], ['preserveAspectRatio', 'none'], ['class', 'nonnormal-spark'], ['aria-hidden', 'true']]) svg.setAttribute(k, val);
+  const add = (cls, d, style) => { const p = document.createElementNS(SVG, 'path'); p.setAttribute('class', cls); p.setAttribute('d', d); if (style) p.setAttribute('style', style); svg.append(p); };
+  for (const sp of st.spans.filter(sp => (sp.to || '9999') >= q.from)) {
+    const a = x(sp.from < q.from ? q.from : sp.from), b = x(sp.to || q.dates.at(-1));
+    add('', `M${a.toFixed(1)},0L${Math.max(b, a + 1).toFixed(1)},0L${Math.max(b, a + 1).toFixed(1)},${H}L${a.toFixed(1)},${H}Z`, `fill:${VT_RED};opacity:.15;stroke:none`);
+  }
+  add('', `M0,${yr(1).toFixed(1)}L${W},${yr(1).toFixed(1)}`, `stroke:${VT_RED};stroke-width:1.2;stroke-dasharray:3 2;fill:none`);
+  if (voo.length) add('ma100', voo.map(([d, c], i) => `${i ? 'L' : 'M'}${x(d).toFixed(1)},${yv(c).toFixed(1)}`).join(''));
+  add('px', q.close.map((v, i) => finite(v) ? `${i && finite(q.close[i - 1]) ? 'L' : 'M'}${x(q.dates[i]).toFixed(1)},${yr(v).toFixed(1)}` : '').join(''));
+  for (const a of st.arrows.filter(a => a >= q.from)) { const ax = x(a); add('', `M${ax.toFixed(1)},${H - 7}L${(ax - 3).toFixed(1)},${H}L${(ax + 3).toFixed(1)},${H}Z`, `fill:${VT_GREEN};stroke:none`); }
+  el.append(svg);
+  const foot = node('p', null, { class: 'nonnormal-q-foot' });
+  foot.append(q.stale ? `資料停在 ${q.date}・` : '', node('b', label, { class: cls }));
+  if (st.key === 'inv' && st.last) foot.append(`・${md(st.last.from)} 起 ${st.last.days} 日`);
+  else if (st.arrow) foot.append(`・上次解除 ${st.arrow}`);
+  el.append(foot);
+  return el;
+}
+function drawVixTerm() {
+  const now = weeks.at(-1), s = ctx.s.VIX_TERM, q = N.quote(s, now.date, { mas: [] }), st = N.vixTermState(s, now.date);
+  byId('dialog-title').replaceChildren('VIX 期限結構', node('small', ' VIX/VIX3M', { class: 'nonnormal-dialog-tk' }));
+  const sub = byId('dialog-sub');
+  sub.replaceChildren();
+  const why = byId('dialog-why'), sec = (t, ...k) => { const e = node('section'); e.append(node('h4', t), ...k); return e; };
+  if (!q || !st) { sub.textContent = '尚無資料'; why.replaceChildren(sec('為什麼看這個', node('p', REASONS.VIX_TERM))); charts[1]?.clear(); return; }
+  const [label, cls] = VT_STATE[st.key];
+  sub.append(node('b', q.last.toFixed(4), { class: q.last > 1 ? 'nonnormal-down' : '' }), node('span', `　${q.date}　`, { class: 'nonnormal-flat' }), node('span', label, { class: 'nonnormal-why-state nonnormal-why-state--' + (cls === 'nonnormal-down' ? 'on' : 'ref') }));
+  const recent = st.spans.slice(-5).reverse().map(sp => node('li', `${sp.from} ～ ${sp.to || '進行中'}：${sp.days} 日，最高 ${sp.peak.toFixed(3)}`));
+  const ul = node('ul', null, { class: 'nonnormal-why-list' }); ul.append(...recent);
+  why.replaceChildren(sec('為什麼看這個', node('p', REASONS.VIX_TERM)),
+    sec('怎麼看', node('p', '紅底＝真的倒掛（連續 2 個交易日收盤 > 1）；綠箭頭＝倒掛後第一天收回 1 以下。灰線是 VOO（右軸）。只碰一天 > 1 不塗紅、不標箭頭。')),
+    sec('近 5 次倒掛', ul));
+  if (!charts[1]) charts[1] = echarts.init(byId('dialog-chart'), isLight() ? null : 'dark');
+  const dates = q.dates, from = q.from, end = dates.at(-1);
+  const vooMap = new Map(vooRows(from, end));
+  const voo = dates.map(d => vooMap.get(d) ?? null);
+  const areas = st.spans.filter(sp => (sp.to || '9999') >= from).map(sp => [{ xAxis: sp.from < from ? dates[0] : sp.from }, { xAxis: sp.to || end }]);
+  const arrows = st.arrows.filter(a => a >= from && dates.includes(a)).map(a => ({ coord: [a, s.close[s.dates.indexOf(a)]], value: md(a) }));
+  const pad = (v, k) => +(k > 0 ? v.max + (v.max - v.min) * 0.1 : v.min - (v.max - v.min) * 0.1).toFixed(3);
+  chartOption(1, {
+    animation: false,
+    legend: { top: 0, right: 0, textStyle: { color: PALETTE.muted, fontSize: 12 }, data: ['VIX/VIX3M', 'VOO'] },
+    grid: { left: 8, right: 8, top: 30, bottom: 4, containLabel: true },
+    tooltip: { trigger: 'axis', formatter: ps => [ps[0].axisValue, ...ps.map(p => `${p.marker}${p.seriesName} ${finite(p.value) ? (p.seriesIndex ? p.value.toFixed(2) : p.value.toFixed(3)) : '—'}`)].join('<br>') },
+    xAxis: { type: 'category', data: dates, boundaryGap: false, axisLabel: { color: PALETTE.muted, fontSize: 12, formatter: v => v.slice(5) } },
+    yAxis: [
+      { type: 'value', min: v => Math.min(pad(v, -1), 0.95), max: v => Math.max(pad(v, 1), 1.02), axisLabel: { color: PALETTE.muted, fontSize: 12, formatter: v => v.toFixed(2) }, splitLine: { lineStyle: { color: PALETTE.grid } } },
+      { type: 'value', min: v => +(v.min - (v.max - v.min) * 0.1).toFixed(0), max: v => +(v.max + (v.max - v.min) * 0.1).toFixed(0), axisLabel: { color: PALETTE.muted, fontSize: 12 }, splitLine: { show: false } },
+    ],
+    dataZoom: [],
+    series: [
+      { name: 'VIX/VIX3M', type: 'line', data: q.close, showSymbol: false, lineStyle: { width: 1.6, color: '#58a6ff' }, itemStyle: { color: '#58a6ff' }, z: 3,
+        markLine: { silent: true, symbol: 'none', data: [{ yAxis: 1, lineStyle: { type: 'dashed', color: VT_RED }, label: { formatter: '1.00 倒掛', position: 'insideStartTop', color: VT_RED, fontSize: 11 } }, { yAxis: 0.9, lineStyle: { type: 'dotted', color: PALETTE.muted }, label: { formatter: '0.90', position: 'insideStartTop', color: PALETTE.muted, fontSize: 11 } }] },
+        markArea: { silent: true, itemStyle: { color: 'rgba(248,81,73,0.15)' }, data: areas },
+        markPoint: { symbol: 'triangle', symbolSize: 12, symbolOffset: [0, 14], itemStyle: { color: VT_GREEN }, label: { show: true, position: 'bottom', color: VT_GREEN, fontSize: 11, formatter: p => p.value }, data: arrows } },
+      { name: 'VOO', type: 'line', yAxisIndex: 1, data: voo, showSymbol: false, connectNulls: true, lineStyle: { width: 1.2, color: PALETTE.muted, opacity: 0.8 }, itemStyle: { color: PALETTE.muted } },
+    ],
+  });
 }
 
 // ── 美股融資餘額（FINRA，月資料，不計分）：近 18 個月，對照 S&P 500 ─────────────
@@ -584,6 +675,7 @@ const DETAIL_LINKS = {
   SOX: [['madev', '乖離率']], NDX: [['relstrength', 'NDX 相對強度'], ['qqqpanic', 'QQQ 恐慌背離回測']], SPX: [['madev', '乖離率'], ['uspeakrisk', '美股高檔風險研究']],
   US_BREADTH20: [['breadth', '市場廣度']], US_BREADTH: [['breadth', '市場廣度']], US_MARGIN: [['marginglobal', '全球融資餘額'], ['liquidity', '流動性×槓桿']],
   US10Y: [['usmacro', '美國總經']], US2Y: [['usmacro', '美國總經']], DXY: [['usdliq', '美元流動性']], GOLD: [['cashking', '現金為王']], BTC: [['cashking', '現金為王']],
+  VIX_TERM: [['vixspike', 'VIX 急升回測'], ['vixskew', 'VIX-SKEW']],
   VIX: [['vixspike', 'VIX 急升回測'], ['vixskew', 'VIX-SKEW']], VXN: [['vxnvix', 'VXN-VIX 價差']], FG: [['fgparts', '恐懼貪婪七分項']],
   TWII: [['twcrash', '台股歷史股災'], ['twzone', '台股底部區域']], MARGIN: [['marginalert', '台股融資去槓桿警報']], MARGIN_OTC: [['marginalert', '台股融資去槓桿警報']],
   BREADTH_PCT: [['breadthwarn', '市場廣度與流動性預警'], ['twbreadthls', '台股多空家數']], MARGIN_DIST: [['marginmap', '融資斷頭地圖']],
@@ -606,6 +698,7 @@ function drawDetail() {
   const dlg = byId('dialog');
   if (!detail || !dlg.open || !ctx) return;
   if (detail[0] === 'US_MARGIN') return drawUsMargin();
+  if (detail[0] === 'VIX_TERM') return drawVixTerm();
   const [id, name, sigId, kind = 'px'] = detail, now = weeks.at(-1);
   const q = N.quote(ctx.s[id], now.date, { mas: MAS }), sig = sigId ? now.signals.find(x => x.id === sigId) : null;
   byId('dialog-title').replaceChildren(name, TICKERS[id] ? node('small', ` ${TICKERS[id]}`, { class: 'nonnormal-dialog-tk' }) : '');
@@ -1073,7 +1166,7 @@ function wire() {
 export async function overviewSummary(context = {}) {
   if (!ctx && (await load(context)) === false) return null;
   const now = weeks.at(-1), prev = weeks.at(-2) || null;
-  return { now, prev, level: N.LEVELS[now.level], vix: N.turnaround(ctx, now.date).vix, long: N.longWaterAll(ctx, now.date) };
+  return { now, prev, level: N.LEVELS[now.level], vix: N.turnaround(ctx, now.date).vix, vixTerm: N.vixTermState(ctx.s.VIX_TERM, now.date), long: N.longWaterAll(ctx, now.date) };
 }
 
 export async function activate(context = {}) {

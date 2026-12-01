@@ -35,6 +35,7 @@ function buildShell(section) {
         <button type="button" class="chip" data-ov-market="tw" aria-pressed="false">台股</button>
       </div>
     </div>
+    <a class="ov-quick" id="overview-quick" href="#tab=nonnormal"><b>極端狀態儀表板</b><span id="overview-quick-info">載入中…</span><span class="ov-card-go">前往 →</span></a>
     <p class="ov-lead">最上面一排是每天要看的五個數字；接著看警報有沒有亮，再看六個主題各自的位置；每張卡點下去就是那一頁的明細。數字由各明細頁自己的程式算出，不會和明細頁對不上。美股的「風險觀察」與「恐慌拋售」兩頁已併成「美股警報」；「台股底部區域」看的是相反方向（跌深、市場冷到底），亮代表可能接近底部，不是危險。</p>
     <div class="ov-news" id="overview-news" aria-label="新聞"></div>
     <div class="ov-kpis" id="overview-kpis" aria-label="今日關鍵數字"></div>
@@ -181,6 +182,21 @@ function renderNews(news) {
   return news.errors?.length || 0;
 }
 
+// 頂部入口：連結立即可點，燈號等 nonnormal 摘要載入後補上（失敗只顯示「點此查看」）
+const VT_TXT = { inv: 'VIX 期限結構倒掛', inv1: 'VIX 期限結構倒掛第 1 天', cleared: 'VIX 倒掛剛解除 ▲', flat: 'VIX 期限結構趨平', normal: '' };
+async function fillQuick(context, live) {
+  const info = document.getElementById('overview-quick-info'), link = document.getElementById('overview-quick');
+  try {
+    const s = await (await import('./nonnormal.js')).overviewSummary(context);
+    if (!live() || !s) { if (live()) info.textContent = '點此查看'; return; }
+    const on = s.now.signals.filter(x => x.state === 'on').length, total = s.now.signals.length;
+    const lv = s.now.level, vt = s.vixTerm ? VT_TXT[s.vixTerm.key] : '';
+    link.classList.remove('ov-lv-ok', 'ov-lv-watch', 'ov-lv-alert');
+    link.classList.add(['ov-lv-ok', 'ov-lv-watch', 'ov-lv-alert'][lv] || 'ov-lv-ok');
+    info.textContent = [`${s.level.label}・${on}/${total} 訊號亮`, s.vixTerm && `VIX/VIX3M ${s.vixTerm.value.toFixed(4)}${vt ? '（' + vt + '）' : ''}`].filter(Boolean).join('　');
+  } catch { if (live()) info.textContent = '點此查看'; }
+}
+
 const settle = load => Promise.resolve().then(load).then(value => value, error => ({ error }));
 
 export async function activate(context = {}) {
@@ -188,6 +204,7 @@ export async function activate(context = {}) {
   if (bindOnce(section)) buildShell(section);
   const live = () => !context.signal?.aborted && context.isCurrent?.() !== false;
   const kpiPromise = loadKpis(context);
+  fillQuick(context, live);
   const newsPromise = loadNews(context);
   const [alerts, themes] = await Promise.all([
     Promise.all(ALERT_CARDS.map(card => settle(() => card.load(context)))),

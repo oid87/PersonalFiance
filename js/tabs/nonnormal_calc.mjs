@@ -49,6 +49,7 @@ export const SERIES = [
   { id: 'OIL', file: 'BRENT.json', label: '布蘭特原油' },
   { id: 'VIX', file: 'VIX.json', label: 'VIX' },
   { id: 'VXN', file: 'VXN.json', label: 'VXN', ref: true },
+  { id: 'VIX_TERM', file: 'vix_term.json', label: 'VIX／VIX3M 期限結構', field: 'ts_ratio', ref: true },
   { id: 'FG', file: 'fear_greed.json', label: 'CNN 恐懼貪婪指數', field: 'value', ref: true },
   { id: 'US_BREADTH20', file: 'breadth.json', label: 'S&P 500 成分股站上 20 日線比例', field: 'above20_pct', ref: true },
   { id: 'US_BREADTH', file: 'breadth.json', label: '美股市場廣度（S&P 500 成分股站上 200 日線比例）', field: 'above200_pct', ref: true },
@@ -66,6 +67,40 @@ export const EXTRA_FILES = { marginMm: 'taiwan_margin_ratio_mm.json', marginDail
 //   marginBasis：上市融資維持率口徑，'ex'＝排除 ETF（預設，規則原文的分層以此口徑講）、'all'＝含 ETF。
 export const DEFAULT_OPTS = Object.freeze({ trendSlope: true, breadthDivergence: true, marginBasis: 'ex' });
 export const MARGIN_BASIS = { ex: '排除 ETF', all: '含 ETF' };
+
+// ── VIX／VIX3M 期限結構（不計分）────────────────────────────────────────────
+// 比值 > 1＝倒掛（近 30 日比近 3 個月更恐慌）。「真的倒掛」＝連續 ≥ 2 個交易日收盤 > 1；之後第一個收盤 ≤ 1 的日子＝解除（綠箭頭）。
+export const VIX_TERM = Object.freeze({ inv: 1, flat: 0.9, minDays: 2, recent: 10 });
+/** s＝VIX_TERM 序列。回傳 { spans:[{from,to,days,peak}], arrows:[date] }；最後一段若尚未解除，to＝null。 */
+export function vixTermEvents(s) {
+  const spans = [], arrows = [];
+  if (!s) return { spans, arrows };
+  let start = -1;
+  for (let i = 0; i <= s.close.length; i++) {
+    const on = i < s.close.length && s.close[i] > VIX_TERM.inv;
+    if (on && start < 0) start = i;
+    if (!on && start >= 0) {
+      const n = i - start;
+      if (n >= VIX_TERM.minDays) {
+        const seg = s.close.slice(start, i);
+        spans.push({ from: s.dates[start], to: i < s.close.length ? s.dates[i - 1] : null, days: n, peak: Math.max(...seg) });
+        if (i < s.close.length) arrows.push(s.dates[i]);
+      }
+      start = -1;
+    }
+  }
+  return { spans, arrows };
+}
+/** 目前狀態：key＝inv（倒掛）／inv1（倒掛第 1 天，尚未確認）／cleared（近 10 個交易日內剛解除）／flat（0.9–1 趨平）／normal。 */
+export function vixTermState(s, d) {
+  const i = s ? indexLE(s, d) : -1;
+  if (i < 0) return null;
+  const v = s.close[i], ev = vixTermEvents({ dates: s.dates.slice(0, i + 1), close: s.close.slice(0, i + 1) });
+  const last = ev.spans.at(-1), arrow = ev.arrows.at(-1);
+  const ago = arrow ? i - s.dates.indexOf(arrow) : Infinity;
+  const key = last && last.to === null ? 'inv' : v > VIX_TERM.inv ? 'inv1' : ago < VIX_TERM.recent ? 'cleared' : v >= VIX_TERM.flat ? 'flat' : 'normal';
+  return { key, value: v, date: s.dates[i], arrow, last, ...ev };
+}
 
 // ── series features ───────────────────────────────────────────────────────
 function rollingMean(c, len) {

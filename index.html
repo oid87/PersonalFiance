@@ -4069,6 +4069,50 @@
       </ul>
     </details>
   </section>
+  <section id="tab-microliquidity" class="tab-section" hidden>
+    <header class="ml-head"><h2 class="section-title">台股微觀流動性研究 V3</h2><span id="ml-asof" class="status"></span></header>
+    <p id="ml-status" class="status" role="status" aria-live="polite">載入中…</p>
+    <div id="ml-body" hidden>
+      <h3 class="ml-h">A. 研究總覽<span class="ml-badge">封存結果</span></h3>
+      <div id="ml-overview"></div>
+      <h3 class="ml-h">B. 2026 年流動性壓力時間線<span class="ml-badge ml-badge--view">互動檢視</span></h3>
+      <p class="ml-lead" id="ml-tl-lead"></p>
+      <div class="ml-controls">
+        <div class="chips" id="ml-view" role="group" aria-label="顯示方式"><button type="button" class="chip active" data-mlview="simple">重點（建議）</button><button type="button" class="chip" data-mlview="full">全部指標</button></div>
+        <div class="chips" id="ml-range" role="group" aria-label="日期範圍"><button type="button" class="chip active" data-mlrange="case">2026/9–11</button><button type="button" class="chip" data-mlrange="1y">近 1 年</button><button type="button" class="chip" data-mlrange="all">2004 起全部</button></div>
+        <div class="chips" id="ml-mode" hidden role="group" aria-label="數值顯示"><button type="button" class="chip active" data-mlmode="raw">原始值</button><button type="button" class="chip" data-mlmode="pct">過去 252 日百分位</button></div>
+      </div>
+      <p class="ml-note" id="ml-tl-note"></p>
+      <div id="ml-tl-chart" class="ml-chart ml-chart--tl"></div>
+      <div id="ml-marks"></div>
+      <h3 class="ml-h">C. 歷史危機比較<span class="ml-badge ml-badge--view">互動檢視</span></h3>
+      <p class="ml-note" id="ml-ev-def"></p>
+      <div class="ml-controls">
+        <div class="chips" id="ml-ev-years" role="group" aria-label="事件（最多 3 個）"></div>
+        <div class="chips" id="ml-ev-anchor" role="group" aria-label="時間軸"><button type="button" class="chip active" data-mlanchor="t0">對齊：跌破 −10% 那天</button><button type="button" class="chip" data-mlanchor="t20">對齊：跌破 −20% 那天</button><button type="button" class="chip" data-mlanchor="date">各自的實際日期</button></div>
+        <div class="chips" id="ml-ev-metric" role="group" aria-label="指標"></div>
+      </div>
+      <div id="ml-ev-chart" class="ml-chart"></div>
+      <div id="ml-ev-table" class="table-scroll" tabindex="0" aria-label="事件比較表"></div>
+      <h3 class="ml-h">D. 模型比較：只看價格（M0）vs 加上微觀流動性（L1～L4）<span class="ml-badge">封存結果</span></h3>
+      <div class="ml-controls"><div class="chips" id="ml-md-target" role="group" aria-label="預測目標"></div></div>
+      <div class="ml-grid2"><div id="ml-md-auc" class="ml-chart"></div><div id="ml-md-delta" class="ml-chart"></div></div>
+      <div id="ml-md-table" class="table-scroll" tabindex="0" aria-label="模型比較表"></div>
+      <h3 class="ml-h">E. 00631L 進場方式比較<span class="ml-badge">封存結果</span></h3>
+      <div id="ml-st-paired" class="table-scroll" tabindex="0" aria-label="配對比較表"></div>
+      <div class="ml-controls">
+        <div class="chips" id="ml-st-th" role="group" aria-label="回撤門檻"><button type="button" class="chip active" data-mlth="-0.2">回撤 −20%</button><button type="button" class="chip" data-mlth="-0.25">回撤 −25%</button></div>
+        <div class="chips" id="ml-st-samp" role="group" aria-label="樣本"><button type="button" class="chip active" data-mlsamp="all">全樣本</button><button type="button" class="chip" data-mlsamp="ex2008">排除 2008</button><button type="button" class="chip" data-mlsamp="real">00631L 實價期</button></div>
+        <div class="chips" id="ml-st-h" role="group" aria-label="持有期間"><button type="button" class="chip" data-mlh="r20">20 日</button><button type="button" class="chip" data-mlh="r60">60 日</button><button type="button" class="chip" data-mlh="r120">120 日</button><button type="button" class="chip active" data-mlh="r252">252 日</button></div>
+      </div>
+      <div class="chips" id="ml-st-rules" role="group" aria-label="進場規則（可多選）"></div>
+      <div id="ml-st-chart" class="ml-chart"></div>
+      <div id="ml-st-summary" class="table-scroll" tabindex="0" aria-label="規則彙總表"></div>
+      <details class="ml-details"><summary>逐事件明細</summary><div id="ml-st-events" class="table-scroll" tabindex="0" aria-label="逐事件明細"></div></details>
+      <h3 class="ml-h">F. 資料品質與研究限制<span class="ml-badge">封存結果</span></h3>
+      <div id="ml-limits"></div>
+    </div>
+  </section>
 
   <section id="tab-panicentry" class="tab-section" hidden>
     <header class="panicentry-head"><h2 class="section-title">恐慌進場回測</h2><span id="panicentry-asof" class="status"></span></header>

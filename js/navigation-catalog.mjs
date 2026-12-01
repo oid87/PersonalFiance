@@ -3,6 +3,9 @@
 // 2026-10-28 依重複盤點把 81 個分頁收成 34 頁，另加「每日總覽」當首頁。
 // （原註記的 Financial_work/navigation-groups.json 不在這台機器上，順序與名稱以本檔為準。）
 const view = (id, label) => ({ id, label });
+// 只在本機（localhost）出現的研究頁：資料在 data/local/（不進 repo、不部署），公開網站不顯示入口。
+const IS_LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname);
+const localView = (id, label) => (IS_LOCAL ? [view(id, label)] : []);
 export const CATEGORIES = [
   { id: 'home', label: '每日總覽', pages: [
     { id: 'p-overview', label: '每日總覽', views: [view('overview', '每日總覽')] },
@@ -53,7 +56,8 @@ export const CATEGORIES = [
     { id: 'p-credit', label: '信用', views: [view('credit', '信用')] },
     { id: 'p-vol', label: '波動率', views: [
       view('vixskew', 'VIX-SKEW'), view('vix_term', 'VIX期限結構'),
-      view('vvixregime', 'VVIX波動象限'), view('vxnvix', 'VXN-VIX價差'), view('vixspike', 'VIX急升回測'), view('panicentry', '恐慌進場回測'), view('breadthwarn', '市場廣度與流動性預警')] },
+      view('vvixregime', 'VVIX波動象限'), view('vxnvix', 'VXN-VIX價差'), view('vixspike', 'VIX急升回測'), view('panicentry', '恐慌進場回測'), view('breadthwarn', '市場廣度與流動性預警'),
+      ...localView('microliquidity', '微觀流動性V3（本機）')] },
   ] },
   { id: 'flows', label: '籌碼與融資', pages: [
     { id: 'p-radar', label: '美股短線雷達', views: [
@@ -112,6 +116,7 @@ const ALIASES = {
   aaii: ['AAII'], naaim: ['NAAIM'], vixskew: ['VIX'],
   vix_term: ['VIX'], vvixregime: ['VIX'], vxnvix: ['VIX'],
   vixspike: ['VIX', 'VIX急升', 'VIX暴漲', '恐慌指數', '單日漲幅', '回測'],
+  microliquidity: ['微觀流動性', '流動性', '可轉債', '價差', '當沖', '國安基金', '00631L', 'V3'],
   breadthwarn: ['廣度', '市場廣度', '流動性', '預警', '站上均線', '跌停', '新低', '臺灣50', '上市', '上櫃', '00631L', '巨人傑', '融資'],
   uspeakrisk: ['SOX', '費半', '半導體領先', 'Nasdaq-100', 'NDX', 'S&P 500', 'QQQ', 'SPY', '高檔風險', '市場廣度', 'Minervini', 'AUC'],
   marketrisklab: ['300MA', 'Reset', '150MA', '200MA', 'QLD', 'SSO', 'USD', '00631L', '深度修正', 'Minervini', '早期預警', '策略回測', 'NAV'],
