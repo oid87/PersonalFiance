@@ -10,10 +10,10 @@ test('F1 與 F2 買進事件完全相同，F2 續亮只是 STATE', () => {
   const f1 = eventsOf(rows, 'F1'), f2 = eventsOf(rows, 'F2');
   const b1 = f1.filter(e => e.kind === 'buy').map(e => e.week), b2 = f2.filter(e => e.kind === 'buy').map(e => e.week);
   assert.deepEqual(b1, b2);
-  assert.equal(b1.length, 49);
+  assert.equal(b1.filter(w => w <= '2026-11-09').length, 49); // 研究固定區間，之後的即時新訊號不計
   assert.equal(f1.filter(e => e.kind === 'cont').length, 0);
   const c = f2.filter(e => e.kind === 'cont');
-  assert.equal(c.length, 26);
+  assert.equal(c.filter(e => e.week <= '2026-11-09').length, 26);
   assert.ok(c.every(e => e.type === 'STATE'));
   assert.equal(f2.filter(e => e.type === 'EVENT').length, f1.filter(e => e.type === 'EVENT').length);
 });

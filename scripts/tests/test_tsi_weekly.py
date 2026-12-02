@@ -42,7 +42,8 @@ class ResearchParity(unittest.TestCase):
                 self.assertAlmostEqual(s["c"], float(r["close"]), delta=0.01)
 
     def test_counts_and_f2_does_not_add_buy_events(self):
-        rows = list(self.site.values())
+        end = self.ref[-1]["week"]  # 研究固定區間；之後的即時新訊號不計
+        rows = [r for r in self.site.values() if r["week"] <= end]
         buys = [r["week"] for r in rows if r["buy"]]
         self.assertEqual(len(buys), 49)
         self.assertFalse(any(r["buy"] and r["cont"] for r in rows))
@@ -216,13 +217,14 @@ class IntrabarHistory(unittest.TestCase):
         self.assertIsNone(gone["final_confirmation_date"])
 
     def test_08_continuation_never_counts_as_buy_event(self):
+        end = "2026-11-09"  # 研究 fixture 終點
+        self.assertEqual(sum(r["buy"] for r in self.site.values() if r["week"] <= end), 49)
         rows = list(self.site.values())
-        self.assertEqual(sum(r["buy"] for r in rows), 49)
         for r in rows:
             ib = r["intrabar"] or {}
             if "cont" in ib and ib["cont"]["final"]:
                 self.assertFalse(r["buy"], r["week"])
-        self.assertEqual(sum(1 for r in rows if (r["intrabar"] or {}).get("buy", {}).get("final")), 49)
+        self.assertEqual(sum(1 for r in rows if r["week"] <= end and (r["intrabar"] or {}).get("buy", {}).get("final")), 49)
 
 
 
