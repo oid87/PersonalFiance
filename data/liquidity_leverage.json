@@ -1938,6 +1938,15 @@
         "action_point": false,
         "m1b_yoy": null,
         "m2_yoy": null
+      },
+      {
+        "date": "2026-12-01",
+        "index_yoy": 43.4215,
+        "margin_yoy": 26.432,
+        "excess": -16.9896,
+        "action_point": false,
+        "m1b_yoy": null,
+        "m2_yoy": null
       }
     ],
     "note": "融資=data/taiwan_margin_total.json(全市場合計融資餘額金額,億元新台幣,起點 2008-01-02)；指數=data/TWII.json(^TWII 加權指數,起點 1997-07-02)；貨幣=data/taiwan_money_supply.json(央行 M1B/M2 同比,已是官方 YoY,非本腳本重算)。全部重用既有資料,本腳本未新抓 TW 任何來源。"
