@@ -113,6 +113,49 @@ def parse_rows(xls_bytes: bytes) -> list[dict]:
     return rows
 
 
+HIST_PAGE = "https://www.jpx.co.jp/markets/statistics-equities/margin/05.html"
+
+
+def fetch_hist_xlsx_bytes() -> bytes:
+    """2026-12 JPX 改版:06.html 已 404,過去推移表移到 05.html,檔名 YYYYMMDD_mtcurrent_hist.xlsx(只含近約 10 週)。"""
+    page = requests.get(HIST_PAGE, headers=HEADERS, timeout=30)
+    page.raise_for_status()
+    import re
+    links = sorted(set(re.findall(r'href="([^"]+_mtcurrent_hist\.xlsx)"', page.text)))
+    if not links:
+        raise RuntimeError("JPX 05.html 找不到 *_mtcurrent_hist.xlsx(可能又改版)")
+    link = links[-1]
+    url = link if link.startswith("http") else "https://www.jpx.co.jp" + link
+    resp = requests.get(url, headers=HEADERS, timeout=60)
+    resp.raise_for_status()
+    return resp.content
+
+
+def parse_hist_rows(xlsx_bytes: bytes) -> list[dict]:
+    """新版欄位:1-8 制度(自己/委託 各 売株,売金,買株,買金)、9-12 一般委託、13-16 合計(売株,売金,買株,買金)。"""
+    df = pd.read_excel(pd.io.common.BytesIO(xlsx_bytes), header=None)
+    hdr = " ".join(str(x) for x in df.iloc[3, :].tolist())
+    if "合計" not in str(df.iat[3, 13]) or "一般" not in str(df.iat[3, 9]):
+        raise RuntimeError(f"JPX hist xlsx 欄位結構改變: {hdr[:200]}")
+    rows = []
+    for i in range(len(df)):
+        v = df.iat[i, 0]
+        if not isinstance(v, (datetime, pd.Timestamp)):
+            continue
+        n = lambda c: None if pd.isna(df.iat[i, c]) else int(round(float(df.iat[i, c])))
+        std = None if n(1) is None or n(5) is None else n(1) + n(5)
+        rows.append({
+            "date": v.strftime("%Y-%m-%d"),
+            "short_shares": n(13), "short_balance": n(14),
+            "margin_shares": n(15), "margin_balance": n(16),
+            "negotiable_shares": n(9), "negotiable_value": n(10),
+            "standardized_shares": std,
+        })
+    if not rows:
+        raise RuntimeError("JPX hist xlsx 沒有日期列")
+    return rows
+
+
 def load_existing_rows() -> dict[str, dict]:
     return _common.load_strict_rows_by_date(OUT)
 
@@ -121,7 +164,7 @@ def main() -> None:
     existing = load_existing_rows()
 
     try:
-        fresh_rows = parse_rows(fetch_xls_bytes())
+        fresh_rows = parse_hist_rows(fetch_hist_xlsx_bytes())
     except Exception:
         if existing:
             raise  # propagate; caller (update_all.sh) handles continue-on-error
@@ -137,7 +180,8 @@ def main() -> None:
     payload = {
         "source": (
             "JPX 信用取引残高 (Negotiable/Standardized), "
-            "https://www.jpx.co.jp/english/markets/statistics-equities/margin/06.html"
+            "https://www.jpx.co.jp/markets/statistics-equities/margin/05.html"
+            "(2026-09-18 以前取自舊版 06.html 完整歷史 xls,之後每週從 05.html 近 10 週表追加)"
         ),
         "note": (
             "融資餘額(margin_balance)取自「買残高 金額」欄,單位百萬日圓(JPY million),週頻。"

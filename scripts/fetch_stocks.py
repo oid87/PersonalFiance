@@ -103,6 +103,10 @@ SPLICE_TRIGGER = 0.40
 # 所以這幾檔直接合併，不做基準檢查。
 NO_BASIS_CHECK = {"^VIX", "^VXN", "^VVIX"}
 
+# 已人工核對的真實單日大漲跌（非價格基準混用），檢查時略過。
+# NVDA 2000-03-07：0.1219 → 0.1736（+42%），微軟 Xbox 晶片合約消息，Yahoo 原始資料即如此。
+KNOWN_REAL_JUMPS = {("NVDA", "2000-03-07")}
+
 
 def load_existing(path: Path) -> list[dict]:
     return load_rows(path)
@@ -238,7 +242,8 @@ def update_ticker(ticker: str, stem: str, listing_start: str) -> None:
         existing, new_rows = [], to_rows(df)
     merged = merge(existing, new_rows)
     merged = apply_splice_fixes(ticker, merged)
-    jumps = basis_jumps(merged, start) if check else []
+    jumps = [d for d in (basis_jumps(merged, start) if check else [])
+             if (ticker, d) not in KNOWN_REAL_JUMPS]
     if jumps:
         raise ValueError(f"mixed price basis around {', '.join(jumps[:5])}; file not written")
 

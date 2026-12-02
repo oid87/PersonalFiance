@@ -247,45 +247,19 @@ def fetch_jp_index() -> tuple[pd.Series, str]:
 
 
 def fetch_jp_margin() -> tuple[pd.Series, str]:
-    """JPX「信用取引現在高 過去推移表」xls — 東京・名古屋二市場合計買残高金額(百万円)。
-    照抄 Financial_work/margin_vs_index_excess.py::fetch_jp() 的欄位/sheet 判別邏輯。
+    """JPX 信用取引現在高 — 東京・名古屋二市場合計買残高金額(百万円)。
+    2026-12 JPX 改版後完整歷史 xls 已下架,改讀 fetch_margin_jp.py 維護的 data/margin_global_jp.json
+    (2002-08 起週資料,舊版歷史 + 每週從 05.html 追加)。
     """
-    page_url = "https://www.jpx.co.jp/markets/statistics-equities/margin/06.html"
-    r = requests.get(page_url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
-    r.raise_for_status()
-    links = re.findall(r'href="([^"]+\.xls)"', r.text, re.I)
-    if not links:
-        raise RuntimeError("JPX 06.html 找不到 .xls 連結")
-    base = "https://www.jpx.co.jp"
-    target_bytes = None
-    with tempfile.TemporaryDirectory() as tmpdir:
-        for link in links:
-            url = link if link.startswith("http") else base + link
-            resp = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
-            resp.raise_for_status()
-            raw_path = Path(tmpdir) / "jpx_margin_raw.xls"
-            raw_path.write_bytes(resp.content)
-            try:
-                sheet_names = pd.ExcelFile(raw_path).sheet_names
-            except Exception:
-                continue
-            # 只要「信用取引現在高」總表(合計買残高欄),不要一般/制度信用細分表
-            if sheet_names and sheet_names[0].strip() == "信用取引現在高":
-                target_bytes = raw_path.read_bytes()
-                break
-        if target_bytes is None:
-            raise RuntimeError("JPX 06.html 的 xls 連結中找不到「信用取引現在高」總表(可能改版)")
-        df = pd.read_excel(io.BytesIO(target_bytes), header=None)
-
-    # col0=日期, col12=合計買残高 金額(百万円) — 逐行檢查過的固定欄位結構
-    data_rows = df[pd.to_datetime(df[0], errors="coerce").notna()]
-    dates = pd.to_datetime(data_rows[0])
-    values = pd.to_numeric(data_rows[12], errors="coerce")
-    s = pd.Series(values.values, index=dates.values).sort_index().dropna()
+    path = Path(__file__).resolve().parent.parent / "data" / "margin_global_jp.json"
+    rows = json.loads(path.read_text(encoding="utf-8"))["data"]
+    s = pd.Series(
+        [r["margin_balance"] for r in rows],
+        index=pd.to_datetime([r["date"] for r in rows]),
+    ).sort_index().dropna()
     if s.empty:
-        raise RuntimeError("JPX xls 解析後合計買残高金額欄全空,格式可能已變")
-    start = pd.Timestamp(s.index.min()).strftime("%Y-%m-%d")
-    return month_end(s), start
+        raise RuntimeError("margin_global_jp.json 沒有 margin_balance")
+    return month_end(s), s.index.min().strftime("%Y-%m-%d")
 
 
 def fetch_jp_money() -> tuple[dict, dict, str]:
