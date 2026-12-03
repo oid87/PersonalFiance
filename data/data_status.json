@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T16:11:28Z",
+ "generated": "2026-12-03T21:56:27Z",
  "expected": "2026-12-03",
  "rows": [
   {
@@ -102,13 +102,13 @@
    "expected": "2026-12-03",
    "lag": 1,
    "pending": [],
-   "state": "behind",
-   "cause": "source",
+   "state": "waiting",
+   "cause": null,
    "seen": "2026-12-03T00:06:42Z",
    "note": null,
    "msg": null,
    "gaps": [],
-   "alert": true
+   "alert": false
   },
   {
    "key": "ld",
@@ -150,23 +150,11 @@
    "alert": false
   }
  ],
- "alerts": [
-  {
-   "key": "margin",
-   "name": "融資餘額與買賣",
-   "state": "behind",
-   "cause": "source",
-   "latest": "2026-12-02",
-   "expected": "2026-12-03",
-   "lag": 1,
-   "backfill": true,
-   "msg": null
-  }
- ],
+ "alerts": [],
  "run": {
-  "id": "47145445613",
-  "url": "https://github.com/oid87/PersonalFiance/actions/runs/47145445613",
-  "job": "tw"
+  "id": "47211919312",
+  "url": "https://github.com/oid87/PersonalFiance/actions/runs/47211919312",
+  "job": "monitor"
  },
  "note": "各來源狀態是排程執行當下判斷的；頁面會另外用現在時間檢查這份檔案本身是不是太久沒更新。"
 }
