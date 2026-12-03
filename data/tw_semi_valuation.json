@@ -397,8 +397,8 @@
     {
       "date": "2026-12-03",
       "src": "calc",
-      "fpe": 16.61,
-      "fpe_harmonic": 15.96,
+      "fpe": 16.75,
+      "fpe_harmonic": 16.06,
       "coverage_pct": 98.1
     }
   ]
