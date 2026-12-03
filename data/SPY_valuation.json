@@ -2126,9 +2126,9 @@
     {
       "date": "2026-12-02",
       "src": "calc-live",
-      "fpe": 20.82,
-      "fpe_harmonic": 17.17,
-      "tpe": 23.5
+      "fpe": 20.85,
+      "fpe_harmonic": 17.2,
+      "tpe": 23.51
     }
   ]
 }
