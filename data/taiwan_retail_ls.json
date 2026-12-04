@@ -10436,11 +10436,11 @@
       "mtx_total_oi": 33055,
       "mtx_close": 40324,
       "mtx_volume": 267680,
-      "tmf_ratio": null,
-      "tmf_retail_net": null,
-      "tmf_total_oi": null,
-      "tmf_close": null,
-      "tmf_volume": null
+      "tmf_ratio": 35.49,
+      "tmf_retail_net": 26861,
+      "tmf_total_oi": 75681,
+      "tmf_close": 40324,
+      "tmf_volume": 595366
     },
     {
       "date": "2026-11-25",
@@ -10449,11 +10449,11 @@
       "mtx_total_oi": 33876,
       "mtx_close": 38053,
       "mtx_volume": 558087,
-      "tmf_ratio": null,
-      "tmf_retail_net": null,
-      "tmf_total_oi": null,
-      "tmf_close": null,
-      "tmf_volume": null
+      "tmf_ratio": 62.14,
+      "tmf_retail_net": 46686,
+      "tmf_total_oi": 75125,
+      "tmf_close": 38052,
+      "tmf_volume": 1182438
     },
     {
       "date": "2026-11-26",
@@ -10462,11 +10462,11 @@
       "mtx_total_oi": 33839,
       "mtx_close": 39456,
       "mtx_volume": 454504,
-      "tmf_ratio": null,
-      "tmf_retail_net": null,
-      "tmf_total_oi": null,
-      "tmf_close": null,
-      "tmf_volume": null
+      "tmf_ratio": 50.44,
+      "tmf_retail_net": 34373,
+      "tmf_total_oi": 68141,
+      "tmf_close": 39450,
+      "tmf_volume": 1019352
     },
     {
       "date": "2026-11-27",
@@ -10475,11 +10475,11 @@
       "mtx_total_oi": 33852,
       "mtx_close": 39362,
       "mtx_volume": 206113,
-      "tmf_ratio": null,
-      "tmf_retail_net": null,
-      "tmf_total_oi": null,
-      "tmf_close": null,
-      "tmf_volume": null
+      "tmf_ratio": 54.45,
+      "tmf_retail_net": 38628,
+      "tmf_total_oi": 70938,
+      "tmf_close": 39356,
+      "tmf_volume": 448741
     },
     {
       "date": "2026-11-30",
@@ -10488,11 +10488,11 @@
       "mtx_total_oi": 34861,
       "mtx_close": 41278,
       "mtx_volume": 320708,
-      "tmf_ratio": null,
-      "tmf_retail_net": null,
-      "tmf_total_oi": null,
-      "tmf_close": null,
-      "tmf_volume": null
+      "tmf_ratio": 24.53,
+      "tmf_retail_net": 17808,
+      "tmf_total_oi": 72589,
+      "tmf_close": 41280,
+      "tmf_volume": 668647
     },
     {
       "date": "2026-12-01",
