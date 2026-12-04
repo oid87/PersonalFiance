@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T11:24:13Z",
+ "generated": "2026-12-04T18:45:15Z",
  "expected": "2026-12-04",
  "rows": [
   {
@@ -8,13 +8,13 @@
    "src": "Yahoo Finance ^TWII",
    "cadence": "每個交易日收盤後",
    "backfill": true,
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "expected": "2026-12-04",
-   "lag": 1,
+   "lag": 0,
    "pending": [],
-   "state": "waiting",
+   "state": "ok",
    "cause": null,
-   "seen": "2026-12-03T12:20:27Z",
+   "seen": "2026-12-04T18:45:15Z",
    "note": "Yahoo 常在隔天清晨才補上當天那一列，所以夜間排程後落後 1 個交易日算正常。",
    "msg": null,
    "gaps": [],
@@ -26,13 +26,13 @@
    "src": "FinMind 日線與除權息、分割",
    "cadence": "每個交易日收盤後",
    "backfill": true,
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "expected": "2026-12-04",
-   "lag": 1,
+   "lag": 0,
    "pending": [],
-   "state": "waiting",
+   "state": "ok",
    "cause": null,
-   "seen": "2026-12-03T12:20:27Z",
+   "seen": "2026-12-04T18:45:15Z",
    "note": "和加權指數對齊同一個日期軸，指數那一列還沒到時這裡也不會前進。",
    "msg": null,
    "gaps": [],
@@ -48,13 +48,13 @@
    "expected": "2026-12-04",
    "lag": 1,
    "pending": [],
-   "state": "waiting",
-   "cause": null,
+   "state": "behind",
+   "cause": "source",
    "seen": "2026-12-03T12:20:27Z",
    "note": null,
    "msg": null,
    "gaps": [],
-   "alert": false
+   "alert": true
   },
   {
    "key": "twse",
@@ -66,13 +66,13 @@
    "expected": "2026-12-04",
    "lag": 1,
    "pending": [],
-   "state": "waiting",
-   "cause": null,
+   "state": "behind",
+   "cause": "source",
    "seen": "2026-12-03T12:20:27Z",
    "note": null,
    "msg": null,
    "gaps": [],
-   "alert": false
+   "alert": true
   },
   {
    "key": "tpex",
@@ -84,13 +84,13 @@
    "expected": "2026-12-04",
    "lag": 1,
    "pending": [],
-   "state": "waiting",
-   "cause": null,
+   "state": "behind",
+   "cause": "source",
    "seen": "2026-12-03T12:20:27Z",
    "note": null,
    "msg": null,
    "gaps": [],
-   "alert": false
+   "alert": true
   },
   {
    "key": "margin",
@@ -98,13 +98,13 @@
    "src": "證交所、櫃買中心信用交易統計",
    "cadence": "每個交易日晚間",
    "backfill": true,
-   "latest": "2026-12-02",
+   "latest": "2026-12-03",
    "expected": "2026-12-04",
    "lag": 1,
    "pending": [],
    "state": "behind",
    "cause": "source",
-   "seen": "2026-12-03T00:06:42Z",
+   "seen": "2026-12-04T18:45:15Z",
    "note": null,
    "msg": null,
    "gaps": [],
@@ -120,13 +120,13 @@
    "expected": "2026-12-04",
    "lag": 1,
    "pending": [],
-   "state": "waiting",
-   "cause": null,
+   "state": "behind",
+   "cause": "source",
    "seen": "2026-12-03T12:20:27Z",
    "note": null,
    "msg": null,
    "gaps": [],
-   "alert": false
+   "alert": true
   },
   {
    "key": "intraday",
@@ -152,11 +152,55 @@
  ],
  "alerts": [
   {
+   "key": "tw50",
+   "name": "臺灣50 市場廣度",
+   "state": "behind",
+   "cause": "source",
+   "latest": "2026-12-03",
+   "expected": "2026-12-04",
+   "lag": 1,
+   "backfill": true,
+   "msg": null
+  },
+  {
+   "key": "twse",
+   "name": "上市市場廣度",
+   "state": "behind",
+   "cause": "source",
+   "latest": "2026-12-03",
+   "expected": "2026-12-04",
+   "lag": 1,
+   "backfill": true,
+   "msg": null
+  },
+  {
+   "key": "tpex",
+   "name": "上櫃市場廣度",
+   "state": "behind",
+   "cause": "source",
+   "latest": "2026-12-03",
+   "expected": "2026-12-04",
+   "lag": 1,
+   "backfill": true,
+   "msg": null
+  },
+  {
    "key": "margin",
    "name": "融資餘額與買賣",
    "state": "behind",
    "cause": "source",
-   "latest": "2026-12-02",
+   "latest": "2026-12-03",
+   "expected": "2026-12-04",
+   "lag": 1,
+   "backfill": true,
+   "msg": null
+  },
+  {
+   "key": "ld",
+   "name": "跌停與買盤（跌停家數、收盤無委買）",
+   "state": "behind",
+   "cause": "source",
+   "latest": "2026-12-03",
    "expected": "2026-12-04",
    "lag": 1,
    "backfill": true,
@@ -164,9 +208,9 @@
   }
  ],
  "run": {
-  "id": "47324819570",
-  "url": "https://github.com/oid87/PersonalFiance/actions/runs/47324819570",
-  "job": "monitor"
+  "id": "47398673205",
+  "url": "https://github.com/oid87/PersonalFiance/actions/runs/47398673205",
+  "job": "tw"
  },
  "note": "各來源狀態是排程執行當下判斷的；頁面會另外用現在時間檢查這份檔案本身是不是太久沒更新。"
 }
