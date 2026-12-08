@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T03:25:41Z",
+ "generated": "2026-12-08T07:59:14Z",
  "expected": "2026-12-08",
  "rows": [
   {
@@ -134,13 +134,13 @@
    "src": "證交所盤後資訊（政府開放資料 11671）",
    "cadence": "每個交易日收盤後公布",
    "backfill": false,
-   "latest": "2026-12-07",
+   "latest": "2026-12-08",
    "expected": "2026-12-08",
    "lag": 0,
    "pending": [],
    "state": "ok",
    "cause": null,
-   "seen": "2026-12-08T00:20:55Z",
+   "seen": "2026-12-08T07:59:14Z",
    "note": "下載點只提供最新一個交易日，錯過就無法回補，缺的日子會一直標示為缺漏。",
    "msg": null,
    "gaps": [
@@ -152,9 +152,9 @@
  ],
  "alerts": [],
  "run": {
-  "id": "47976280145",
-  "url": "https://github.com/oid87/PersonalFiance/actions/runs/47976280145",
-  "job": "tw"
+  "id": "48015289292",
+  "url": "https://github.com/oid87/PersonalFiance/actions/runs/48015289292",
+  "job": "monitor"
  },
  "note": "各來源狀態是排程執行當下判斷的；頁面會另外用現在時間檢查這份檔案本身是不是太久沒更新。"
 }
