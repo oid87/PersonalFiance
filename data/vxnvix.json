@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "data": [
     {
       "date": "2001-01-23",
@@ -39042,13 +39042,19 @@
       "vix": 23.26,
       "vxn": 32.44,
       "spread": 9.18
+    },
+    {
+      "date": "2026-12-08",
+      "vix": 21.83,
+      "vxn": 30.5,
+      "spread": 8.67
     }
   ],
   "percentile_90": 11.1,
   "percentile_95": 23.83,
   "current": {
-    "date": "2026-12-07",
-    "spread": 9.18,
-    "percentile_rank": 88.24
+    "date": "2026-12-08",
+    "spread": 8.67,
+    "percentile_rank": 87.52
   }
 }
