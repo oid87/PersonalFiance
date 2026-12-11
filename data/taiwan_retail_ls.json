@@ -10597,6 +10597,19 @@
       "tmf_total_oi": 91869,
       "tmf_close": 38931,
       "tmf_volume": 644669
+    },
+    {
+      "date": "2026-12-11",
+      "mtx_ratio": 0.0,
+      "mtx_retail_net": 0,
+      "mtx_total_oi": 34289,
+      "mtx_close": 36547,
+      "mtx_volume": 342068,
+      "tmf_ratio": 0.0,
+      "tmf_retail_net": 0,
+      "tmf_total_oi": 94606,
+      "tmf_close": 36543,
+      "tmf_volume": 758651
     }
   ]
 }
