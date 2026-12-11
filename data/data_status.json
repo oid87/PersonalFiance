@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T06:58:15Z",
+ "generated": "2026-12-11T11:53:19Z",
  "expected": "2026-12-11",
  "rows": [
   {
@@ -46,9 +46,9 @@
    "backfill": true,
    "latest": "2026-12-10",
    "expected": "2026-12-11",
-   "lag": 0,
+   "lag": 1,
    "pending": [],
-   "state": "ok",
+   "state": "waiting",
    "cause": null,
    "seen": "2026-12-11T03:10:50Z",
    "note": null,
@@ -64,9 +64,9 @@
    "backfill": true,
    "latest": "2026-12-10",
    "expected": "2026-12-11",
-   "lag": 0,
+   "lag": 1,
    "pending": [],
-   "state": "ok",
+   "state": "waiting",
    "cause": null,
    "seen": "2026-12-11T03:10:50Z",
    "note": null,
@@ -82,9 +82,9 @@
    "backfill": true,
    "latest": "2026-12-10",
    "expected": "2026-12-11",
-   "lag": 0,
+   "lag": 1,
    "pending": [],
-   "state": "ok",
+   "state": "waiting",
    "cause": null,
    "seen": "2026-12-11T03:10:50Z",
    "note": null,
@@ -118,9 +118,9 @@
    "backfill": true,
    "latest": "2026-12-10",
    "expected": "2026-12-11",
-   "lag": 0,
+   "lag": 1,
    "pending": [],
-   "state": "ok",
+   "state": "waiting",
    "cause": null,
    "seen": "2026-12-11T03:10:50Z",
    "note": null,
@@ -152,9 +152,9 @@
  ],
  "alerts": [],
  "run": {
-  "id": "48730709542",
-  "url": "https://github.com/oid87/PersonalFiance/actions/runs/48730709542",
-  "job": "tw"
+  "id": "48777147146",
+  "url": "https://github.com/oid87/PersonalFiance/actions/runs/48777147146",
+  "job": "monitor"
  },
  "note": "各來源狀態是排程執行當下判斷的；頁面會另外用現在時間檢查這份檔案本身是不是太久沒更新。"
 }
