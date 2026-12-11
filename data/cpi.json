@@ -1,7 +1,7 @@
 {
   "source": "FRED (BLS CPI sub-indexes CUSR0000*/CPI*SL; Cleveland Fed MEDCPIM158SFRBCLE/TRMMEANCPIM158SFRBCLE; Atlanta Fed CORESTICKM159SFRBATL/FLEXCPIM159SFRBATL; DGS10/DGS2/T10YIE); BLS official API (CUSR0000SETE/SETD/SEGB — motor vehicle insurance/maintenance, personal care services; not mirrored on FRED); release_dates from ALFRED (St. Louis Fed release-date mirror of BLS CPI schedule); weight from BLS Relative Importance Table 1 (2024 Weights, relative importance December 2025, CPI-U — https://www.bls.gov/cpi/tables/relative-importance/2025.htm, extracted via browser since bls.gov HTML pages 403 this environment's direct requests).",
   "note": "contrib_pp 為 weight×MoM 的一階近似，與 BLS 官方 chained 貢獻度會有小幅差異。Median/Trimmed/Sticky/Flex 四條為年化月增率(%)非指數，不要再對其計算 MoM。mom/yoy 皆採 BLS 季節調整後(SA)數列計算（自身對自身 12 個月前比較），未另抓 NSA 版本；與 BLS 官方慣用『月增看 SA、年增看 NSA』的口徑相比，yoy 數值可能有 <0.2pp 的細微差異（已用 2026-06 實測值核對，headline mom -0.42%/yoy 3.46%、core mom -0.02%/yoy 2.57%、shelter mom 0.12%，與預期量級相符）。weight vintage：BLS Relative Importance Table 1，2024 Weights、relative importance as of December 2025（CPI-U），每年約 1-2 月 BLS 發布新表時需手動更新 WEIGHTS 這個 dict。汽車保險(SETE)/汽車維修(SETD)/個人照護服務(SEGB) 三項在 FRED 上查無對應序列，改走 BLS 官方 API 直接抓取（與其餘分項同為 BLS 官方發布的實際指數，僅資料來源管道不同，非推算值）。components 內各項彼此重疊（headline ⊃ core ⊃ core_goods、services_ex_energy ⊃ services_ex_rent、energy 也算在 headline 內），不可直接相加算貢獻度瀑布。decomposition 才是互斥分解（能源/食品/核心商品/住房/核心服務扣住房五塊），parts[].contrib_pp 加上 residual_pp 應精確等於 headline_mom；residual_pp 是一階近似與權重 vintage 造成的誤差，誠實輸出、不塞進任一塊。",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "components": [
     {
       "key": "headline",
@@ -933,6 +933,15 @@
           "ann_3m": 4.562,
           "ann_6m": 3.669,
           "contrib_pp": 0.649
+        },
+        {
+          "date": "2026-11-01",
+          "index": 337.196,
+          "mom": -0.083,
+          "yoy": 3.733,
+          "ann_3m": 3.72,
+          "ann_6m": 1.936,
+          "contrib_pp": -0.083
         }
       ]
     },
@@ -1866,6 +1875,15 @@
           "ann_3m": 3.412,
           "ann_6m": 2.852,
           "contrib_pp": 0.2677
+        },
+        {
+          "date": "2026-11-01",
+          "index": 340.732,
+          "mom": 0.245,
+          "yoy": 2.927,
+          "ann_3m": 3.56,
+          "ann_6m": 2.762,
+          "contrib_pp": 0.1958
         }
       ]
     },
@@ -2799,6 +2817,15 @@
           "ann_3m": 25.335,
           "ann_6m": 15.743,
           "contrib_pp": 0.3317
+        },
+        {
+          "date": "2026-11-01",
+          "index": 324.69,
+          "mom": -4.558,
+          "yoy": 14.067,
+          "ann_3m": 4.485,
+          "ann_6m": -8.069,
+          "contrib_pp": -0.2909
         }
       ]
     },
@@ -3761,6 +3788,15 @@
           "ann_3m": 72.027,
           "ann_6m": 15.683,
           "contrib_pp": 0.0301
+        },
+        {
+          "date": "2026-11-01",
+          "index": 347.809,
+          "mom": -8.584,
+          "yoy": 22.227,
+          "ann_3m": 3.095,
+          "ann_6m": -15.631,
+          "contrib_pp": -0.2485
         }
       ]
     },
@@ -4694,6 +4730,15 @@
           "ann_3m": 0.665,
           "ann_6m": 3.798,
           "contrib_pp": 0.0061
+        },
+        {
+          "date": "2026-11-01",
+          "index": 311.324,
+          "mom": 0.723,
+          "yoy": 3.736,
+          "ann_3m": 7.925,
+          "ann_6m": 1.574,
+          "contrib_pp": 0.018
         }
       ]
     },
@@ -5627,6 +5672,15 @@
           "ann_3m": -3.127,
           "ann_6m": -1.867,
           "contrib_pp": -0.0025
+        },
+        {
+          "date": "2026-11-01",
+          "index": 261.131,
+          "mom": -1.665,
+          "yoy": 3.46,
+          "ann_3m": -10.468,
+          "ann_6m": -5.384,
+          "contrib_pp": -0.0129
         }
       ]
     },
@@ -6560,6 +6614,15 @@
           "ann_3m": 85.073,
           "ann_6m": 37.793,
           "contrib_pp": 0.0084
+        },
+        {
+          "date": "2026-11-01",
+          "index": 492.169,
+          "mom": -7.531,
+          "yoy": 35.339,
+          "ann_3m": 18.437,
+          "ann_6m": 6.346,
+          "contrib_pp": -0.0063
         }
       ]
     },
@@ -7493,6 +7556,15 @@
           "ann_3m": 0.997,
           "ann_6m": 2.248,
           "contrib_pp": 0.0066
+        },
+        {
+          "date": "2026-11-01",
+          "index": 353.972,
+          "mom": 0.522,
+          "yoy": 3.384,
+          "ann_3m": 4.249,
+          "ann_6m": 2.933,
+          "contrib_pp": 0.0715
         }
       ]
     },
@@ -8426,6 +8498,15 @@
           "ann_3m": -0.416,
           "ann_6m": 1.671,
           "contrib_pp": -0.0058
+        },
+        {
+          "date": "2026-11-01",
+          "index": 324.625,
+          "mom": 0.648,
+          "yoy": 3.056,
+          "ann_3m": 4.159,
+          "ann_6m": 2.376,
+          "contrib_pp": 0.0539
         }
       ]
     },
@@ -9359,6 +9440,15 @@
           "ann_3m": 3.223,
           "ann_6m": 3.147,
           "contrib_pp": 0.0124
+        },
+        {
+          "date": "2026-11-01",
+          "index": 402.163,
+          "mom": 0.328,
+          "yoy": 3.864,
+          "ann_3m": 4.388,
+          "ann_6m": 3.803,
+          "contrib_pp": 0.0176
         }
       ]
     },
@@ -10292,6 +10382,15 @@
           "ann_3m": 2.24,
           "ann_6m": 0.778,
           "contrib_pp": 0.0481
+        },
+        {
+          "date": "2026-11-01",
+          "index": 168.439,
+          "mom": -0.114,
+          "yoy": 0.698,
+          "ann_3m": 1.196,
+          "ann_6m": 1.034,
+          "contrib_pp": -0.0219
         }
       ]
     },
@@ -11254,6 +11353,15 @@
           "ann_3m": 2.515,
           "ann_6m": 0.839,
           "contrib_pp": 0.0066
+        },
+        {
+          "date": "2026-11-01",
+          "index": 180.315,
+          "mom": 0.217,
+          "yoy": 0.775,
+          "ann_3m": 2.377,
+          "ann_6m": 1.802,
+          "contrib_pp": 0.0083
         }
       ]
     },
@@ -12216,6 +12324,15 @@
           "ann_3m": -0.796,
           "ann_6m": 0.138,
           "contrib_pp": -0.0338
+        },
+        {
+          "date": "2026-11-01",
+          "index": 177.127,
+          "mom": -1.567,
+          "yoy": -4.923,
+          "ann_3m": -8.217,
+          "ann_6m": -3.172,
+          "contrib_pp": -0.0432
         }
       ]
     },
@@ -13149,6 +13266,15 @@
           "ann_3m": 1.659,
           "ann_6m": 1.583,
           "contrib_pp": 0.0072
+        },
+        {
+          "date": "2026-11-01",
+          "index": 136.872,
+          "mom": -0.082,
+          "yoy": 3.783,
+          "ann_3m": 1.222,
+          "ann_6m": -0.287,
+          "contrib_pp": -0.0019
         }
       ]
     },
@@ -14082,6 +14208,15 @@
           "ann_3m": -5.873,
           "ann_6m": -5.337,
           "contrib_pp": -0.0099
+        },
+        {
+          "date": "2026-11-01",
+          "index": 406.511,
+          "mom": 0.391,
+          "yoy": -2.553,
+          "ann_3m": 0.973,
+          "ann_6m": -1.516,
+          "contrib_pp": 0.0058
         }
       ]
     },
@@ -15015,6 +15150,15 @@
           "ann_3m": 3.219,
           "ann_6m": 3.731,
           "contrib_pp": 0.1393
+        },
+        {
+          "date": "2026-11-01",
+          "index": 434.992,
+          "mom": 0.408,
+          "yoy": 3.71,
+          "ann_3m": 4.504,
+          "ann_6m": 3.295,
+          "contrib_pp": 0.1454
         }
       ]
     },
@@ -15948,6 +16092,15 @@
           "ann_3m": 2.738,
           "ann_6m": 3.52,
           "contrib_pp": 0.0194
+        },
+        {
+          "date": "2026-11-01",
+          "index": 452.315,
+          "mom": 0.217,
+          "yoy": 3.033,
+          "ann_3m": 2.692,
+          "ann_6m": 2.516,
+          "contrib_pp": 0.017
         }
       ]
     },
@@ -16881,6 +17034,15 @@
           "ann_3m": 3.229,
           "ann_6m": 3.794,
           "contrib_pp": 0.0917
+        },
+        {
+          "date": "2026-11-01",
+          "index": 447.847,
+          "mom": 0.26,
+          "yoy": 3.543,
+          "ann_3m": 3.779,
+          "ann_6m": 3.278,
+          "contrib_pp": 0.0681
         }
       ]
     },
@@ -17814,6 +17976,15 @@
           "ann_3m": 6.399,
           "ann_6m": 4.143,
           "contrib_pp": 0.0262
+        },
+        {
+          "date": "2026-11-01",
+          "index": 203.782,
+          "mom": 4.268,
+          "yoy": 10.643,
+          "ann_3m": 31.45,
+          "ann_6m": 8.376,
+          "contrib_pp": 0.055
         }
       ]
     },
@@ -18747,6 +18918,15 @@
           "ann_3m": 3.759,
           "ann_6m": 3.556,
           "contrib_pp": 0.2241
+        },
+        {
+          "date": "2026-11-01",
+          "index": 451.759,
+          "mom": 0.336,
+          "yoy": 3.638,
+          "ann_3m": 4.257,
+          "ann_6m": 3.311,
+          "contrib_pp": 0.2041
         }
       ]
     },
@@ -19680,6 +19860,15 @@
           "ann_3m": 3.255,
           "ann_6m": 3.162,
           "contrib_pp": 0.0875
+        },
+        {
+          "date": "2026-11-01",
+          "index": 451.796,
+          "mom": 0.233,
+          "yoy": 3.492,
+          "ann_3m": 4.029,
+          "ann_6m": 2.651,
+          "contrib_pp": 0.0668
         }
       ]
     },
@@ -20613,6 +20802,15 @@
           "ann_3m": 2.389,
           "ann_6m": 1.996,
           "contrib_pp": 0.0197
+        },
+        {
+          "date": "2026-11-01",
+          "index": 656.574,
+          "mom": -0.121,
+          "yoy": 2.512,
+          "ann_3m": 1.875,
+          "ann_6m": 1.301,
+          "contrib_pp": -0.0084
         }
       ]
     },
@@ -21546,6 +21744,15 @@
           "ann_3m": 27.101,
           "ann_6m": 26.202,
           "contrib_pp": 0.0102
+        },
+        {
+          "date": "2026-11-01",
+          "index": 328.317,
+          "mom": -0.0,
+          "yoy": 29.737,
+          "ann_3m": 6.427,
+          "ann_6m": 14.143,
+          "contrib_pp": -0.0
         }
       ]
     },
@@ -22479,6 +22686,15 @@
           "ann_3m": 11.262,
           "ann_6m": 4.664,
           "contrib_pp": -0.0057
+        },
+        {
+          "date": "2026-11-01",
+          "index": 73.882,
+          "mom": 0.502,
+          "yoy": 0.955,
+          "ann_3m": 0.959,
+          "ann_6m": 3.17,
+          "contrib_pp": 0.0163
         }
       ]
     },
@@ -24118,6 +24334,15 @@
           "ann_3m": 10.141,
           "ann_6m": 8.544,
           "contrib_pp": 0.0075
+        },
+        {
+          "date": "2026-11-01",
+          "index": 474.429,
+          "mom": 0.645,
+          "yoy": 6.535,
+          "ann_3m": 8.234,
+          "ann_6m": 9.984,
+          "contrib_pp": 0.0067
         }
       ]
     },
@@ -24943,6 +25168,15 @@
           "ann_3m": 0.063,
           "ann_6m": 1.492,
           "contrib_pp": -0.0024
+        },
+        {
+          "date": "2026-11-01",
+          "index": 185.934,
+          "mom": 0.179,
+          "yoy": 2.886,
+          "ann_3m": 0.97,
+          "ann_6m": 1.591,
+          "contrib_pp": 0.0012
         }
       ]
     }
@@ -28101,6 +28335,12 @@
       "date": "2026-10-01",
       "median": 3.665,
       "trimmed": 4.519
+    },
+    {
+      "date": "2026-11-01",
+      "median": 3.49,
+      "trimmed": 3.023,
+      "core_yoy": 2.927
     }
   ],
   "sticky": [
@@ -31633,36 +31873,45 @@
       "date": "2026-10-01",
       "sticky": 3.059,
       "flex": 6.201
+    },
+    {
+      "date": "2026-11-01",
+      "sticky": 3.215,
+      "flex": 4.97
     }
   ],
   "momentum": [
     {
       "key": "headline",
       "label": "Headline CPI",
-      "mom": 0.35,
-      "ann_3m": 5.723,
-      "ann_6m": 3.073
+      "mom": -0.083,
+      "ann_3m": 3.72,
+      "ann_6m": 1.936,
+      "yoy": 3.733
     },
     {
       "key": "core",
       "label": "Core CPI",
-      "mom": 0.296,
-      "ann_3m": 3.746,
-      "ann_6m": 2.687
+      "mom": 0.245,
+      "ann_3m": 3.56,
+      "ann_6m": 2.762,
+      "yoy": 2.927
     },
     {
       "key": "services_ex_energy",
       "label": "服務扣能源",
-      "mom": 0.34,
-      "ann_3m": 4.222,
-      "ann_6m": 3.227
+      "mom": 0.336,
+      "ann_3m": 4.257,
+      "ann_6m": 3.311,
+      "yoy": 3.638
     },
     {
       "key": "shelter",
       "label": "住房",
-      "mom": 0.305,
-      "ann_3m": 3.905,
-      "ann_6m": 3.109
+      "mom": 0.408,
+      "ann_3m": 4.504,
+      "ann_6m": 3.295,
+      "yoy": 3.71
     }
   ],
   "market": [
@@ -37566,7 +37815,13 @@
     },
     {
       "date": "2026-12-09",
+      "dgs10": 4.92,
+      "dgs2": 4.78,
       "t10yie": 2.11
+    },
+    {
+      "date": "2026-12-10",
+      "t10yie": 2.13
     }
   ],
   "release_dates": [
@@ -41962,6 +42217,48 @@
         }
       ],
       "residual_pp": 0.004
+    },
+    {
+      "date": "2026-11-01",
+      "headline_mom": -0.083,
+      "parts": [
+        {
+          "key": "energy",
+          "label": "能源",
+          "weight": 6.383,
+          "mom": -4.558,
+          "contrib_pp": -0.2909
+        },
+        {
+          "key": "food",
+          "label": "食品",
+          "weight": 13.698,
+          "mom": 0.522,
+          "contrib_pp": 0.0715
+        },
+        {
+          "key": "core_goods",
+          "label": "核心商品",
+          "weight": 19.176,
+          "mom": -0.114,
+          "contrib_pp": -0.0219
+        },
+        {
+          "key": "shelter",
+          "label": "住房",
+          "weight": 35.625,
+          "mom": 0.408,
+          "contrib_pp": 0.1454
+        },
+        {
+          "key": "core_services_ex_shelter",
+          "label": "核心服務(扣住房)",
+          "weight": 25.118,
+          "mom": 0.2878,
+          "contrib_pp": 0.0723
+        }
+      ],
+      "residual_pp": -0.0594
     }
   ]
 }
