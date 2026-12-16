@@ -5,10 +5,8 @@
   "denominator_basis": "market_value (=official MarginPurchaseMoney loan_amount / assumed_loan_ratio)",
   "note": "個股融資餘額=FinMind TaiwanStockMarginPurchaseShortSale(張),融資市值=餘額(張)*1000*close/1e8(億元)。全市場融資=FinMind TaiwanStockTotalMarginPurchaseShortSale(即時抓取)。⚠️分子分母口徑對齊:FinMind個股融資dataset僅有張數無金額欄位,官方全市場MarginPurchaseMoney是『放款金額』(≈市值*融資成數)非市值,與分子(市值)直接相除會把佔比灌約1/成數倍。已將全市場分母除以ASSUMED_LOAN_RATIO=0.6(台股上市普通股一般融資成數,個股逐日實際成數無免費資料,best-effort近似)換算回市值基準,使分子分母口徑一致。候選池=TW50(50檔,來源zh.wikipedia.org/wiki/臺灣50指數 2026-07-09快照) + 人工整理中小型補充清單(44檔,2026-07-14整理,非官方指數成分,不保證涵蓋真正市值前120大),去重後共94檔。⚠️已知限制:歷史時序用『今日候選池』回溯篩選逐日前十大,不是『當時真正全市場前十大』,早期年份集中度可能被低估(候選池外的歷史融資大戶未被納入)。清算天數=融資今日餘額(張)/近20日日均成交量(張)。百分位=rolling rank(window>=樣本長度,純trailing,無未來函數)。個股流通股數(pct_of_own_market_cap)為best-effort:FinMind TaiwanStockBalanceSheet『股本合計』/10元面額,取不到留null。⚠️『佔全市場%』絕對水位受分母口徑影響(比部位市值口徑高約1.5x的best-effort近似),清算天數與集中度百分位(相對排序)不受此假設影響,為可信主指標。",
   "candidate_pool_size": 94,
-  "candidate_pool_fetched_ok": 93,
-  "candidate_pool_failures": {
-    "4171": "融資資料集空"
-  },
+  "candidate_pool_fetched_ok": 94,
+  "candidate_pool_failures": {},
   "total_market_margin_source": "FinMind TaiwanStockTotalMarginPurchaseShortSale(即時抓取)",
   "total_market_margin_start": "2005-01-03",
   "leaderboard": [
