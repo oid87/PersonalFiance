@@ -7367,12 +7367,12 @@
     },
     {
       "date": "2026-12-16",
-      "call_dealer": 0,
-      "call_trust": 0,
-      "call_foreign": 0,
-      "put_dealer": 0,
-      "put_trust": 0,
-      "put_foreign": 0
+      "call_dealer": 5958,
+      "call_trust": -22971,
+      "call_foreign": 13499,
+      "put_dealer": -713,
+      "put_trust": 174,
+      "put_foreign": -1068
     }
   ]
 }

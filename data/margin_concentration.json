@@ -1,282 +1,284 @@
 {
   "as_of": "2026-12-16",
-  "latest_data_date": "2026-12-15",
+  "latest_data_date": "2026-12-16",
   "assumed_loan_ratio": 0.6,
   "denominator_basis": "market_value (=official MarginPurchaseMoney loan_amount / assumed_loan_ratio)",
   "note": "個股融資餘額=FinMind TaiwanStockMarginPurchaseShortSale(張),融資市值=餘額(張)*1000*close/1e8(億元)。全市場融資=FinMind TaiwanStockTotalMarginPurchaseShortSale(即時抓取)。⚠️分子分母口徑對齊:FinMind個股融資dataset僅有張數無金額欄位,官方全市場MarginPurchaseMoney是『放款金額』(≈市值*融資成數)非市值,與分子(市值)直接相除會把佔比灌約1/成數倍。已將全市場分母除以ASSUMED_LOAN_RATIO=0.6(台股上市普通股一般融資成數,個股逐日實際成數無免費資料,best-effort近似)換算回市值基準,使分子分母口徑一致。候選池=TW50(50檔,來源zh.wikipedia.org/wiki/臺灣50指數 2026-07-09快照) + 人工整理中小型補充清單(44檔,2026-07-14整理,非官方指數成分,不保證涵蓋真正市值前120大),去重後共94檔。⚠️已知限制:歷史時序用『今日候選池』回溯篩選逐日前十大,不是『當時真正全市場前十大』,早期年份集中度可能被低估(候選池外的歷史融資大戶未被納入)。清算天數=融資今日餘額(張)/近20日日均成交量(張)。百分位=rolling rank(window>=樣本長度,純trailing,無未來函數)。個股流通股數(pct_of_own_market_cap)為best-effort:FinMind TaiwanStockBalanceSheet『股本合計』/10元面額,取不到留null。⚠️『佔全市場%』絕對水位受分母口徑影響(比部位市值口徑高約1.5x的best-effort近似),清算天數與集中度百分位(相對排序)不受此假設影響,為可信主指標。",
   "candidate_pool_size": 94,
-  "candidate_pool_fetched_ok": 94,
-  "candidate_pool_failures": {},
+  "candidate_pool_fetched_ok": 93,
+  "candidate_pool_failures": {
+    "4171": "融資資料集空"
+  },
   "total_market_margin_source": "FinMind TaiwanStockTotalMarginPurchaseShortSale(即時抓取)",
   "total_market_margin_start": "2005-01-03",
   "leaderboard": [
     {
       "stock_id": "2330",
       "name": "台積電",
-      "date": "2026-12-15",
-      "margin_money_yi": 564.86,
-      "pct_of_total_market_margin": 8.107,
-      "close": 2000.0,
-      "balance_lots": 28243.0,
-      "avg_vol20_lots": 44034.8,
-      "clearance_days": 0.64,
-      "pct_of_own_market_cap": 0.109,
+      "date": "2026-12-16",
+      "margin_money_yi": 578.51,
+      "pct_of_total_market_margin": 8.271,
+      "close": 2020.0,
+      "balance_lots": 28639.0,
+      "avg_vol20_lots": 43551.9,
+      "clearance_days": 0.66,
+      "pct_of_own_market_cap": 0.11,
       "shares_outstanding": 25932365000.0
     },
     {
       "stock_id": "2454",
       "name": "聯發科",
-      "date": "2026-12-15",
-      "margin_money_yi": 367.88,
-      "pct_of_total_market_margin": 5.28,
-      "close": 3355.0,
-      "balance_lots": 10965.0,
-      "avg_vol20_lots": 12256.5,
-      "clearance_days": 0.89,
-      "pct_of_own_market_cap": 0.683,
+      "date": "2026-12-16",
+      "margin_money_yi": 386.66,
+      "pct_of_total_market_margin": 5.528,
+      "close": 3510.0,
+      "balance_lots": 11016.0,
+      "avg_vol20_lots": 12079.7,
+      "clearance_days": 0.91,
+      "pct_of_own_market_cap": 0.686,
       "shares_outstanding": 1604952600.0
     },
     {
       "stock_id": "3105",
       "name": "穩懋",
-      "date": "2026-12-15",
-      "margin_money_yi": 204.6,
-      "pct_of_total_market_margin": 2.936,
-      "close": 501.0,
-      "balance_lots": 40838.0,
-      "avg_vol20_lots": 33042.6,
-      "clearance_days": 1.24,
-      "pct_of_own_market_cap": 9.633,
+      "date": "2026-12-16",
+      "margin_money_yi": 223.64,
+      "pct_of_total_market_margin": 3.197,
+      "close": 532.0,
+      "balance_lots": 42037.0,
+      "avg_vol20_lots": 32812.1,
+      "clearance_days": 1.28,
+      "pct_of_own_market_cap": 9.916,
       "shares_outstanding": 423940400.0
-    },
-    {
-      "stock_id": "3037",
-      "name": "欣興",
-      "date": "2026-12-15",
-      "margin_money_yi": 182.64,
-      "pct_of_total_market_margin": 2.621,
-      "close": 564.0,
-      "balance_lots": 32383.0,
-      "avg_vol20_lots": 29849.2,
-      "clearance_days": 1.08,
-      "pct_of_own_market_cap": 1.97,
-      "shares_outstanding": 1643916700.0
     },
     {
       "stock_id": "3661",
       "name": "世芯-KY",
-      "date": "2026-12-15",
-      "margin_money_yi": 147.85,
-      "pct_of_total_market_margin": 2.122,
-      "close": 4090.0,
-      "balance_lots": 3615.0,
-      "avg_vol20_lots": 3944.2,
-      "clearance_days": 0.92,
-      "pct_of_own_market_cap": 4.186,
+      "date": "2026-12-16",
+      "margin_money_yi": 182.14,
+      "pct_of_total_market_margin": 2.604,
+      "close": 4495.0,
+      "balance_lots": 4052.0,
+      "avg_vol20_lots": 4047.6,
+      "clearance_days": 1.0,
+      "pct_of_own_market_cap": 4.693,
       "shares_outstanding": 86349600.0
+    },
+    {
+      "stock_id": "3037",
+      "name": "欣興",
+      "date": "2026-12-16",
+      "margin_money_yi": 178.94,
+      "pct_of_total_market_margin": 2.559,
+      "close": 597.0,
+      "balance_lots": 29974.0,
+      "avg_vol20_lots": 29710.4,
+      "clearance_days": 1.01,
+      "pct_of_own_market_cap": 1.823,
+      "shares_outstanding": 1643916700.0
     },
     {
       "stock_id": "3443",
       "name": "創意",
-      "date": "2026-12-15",
-      "margin_money_yi": 136.91,
-      "pct_of_total_market_margin": 1.965,
-      "close": 6005.0,
-      "balance_lots": 2280.0,
-      "avg_vol20_lots": 2537.5,
-      "clearance_days": 0.9,
-      "pct_of_own_market_cap": 1.701,
+      "date": "2026-12-16",
+      "margin_money_yi": 153.83,
+      "pct_of_total_market_margin": 2.199,
+      "close": 6605.0,
+      "balance_lots": 2329.0,
+      "avg_vol20_lots": 2419.7,
+      "clearance_days": 0.96,
+      "pct_of_own_market_cap": 1.738,
       "shares_outstanding": 134011900.0
-    },
-    {
-      "stock_id": "2327",
-      "name": "國巨*",
-      "date": "2026-12-15",
-      "margin_money_yi": 108.14,
-      "pct_of_total_market_margin": 1.552,
-      "close": 330.0,
-      "balance_lots": 32769.0,
-      "avg_vol20_lots": 41278.9,
-      "clearance_days": 0.79,
-      "pct_of_own_market_cap": 6.353,
-      "shares_outstanding": 515782100.0
     },
     {
       "stock_id": "2408",
       "name": "南亞科",
-      "date": "2026-12-15",
-      "margin_money_yi": 105.48,
-      "pct_of_total_market_margin": 1.514,
-      "close": 278.5,
-      "balance_lots": 37873.0,
-      "avg_vol20_lots": 42323.6,
-      "clearance_days": 0.89,
-      "pct_of_own_market_cap": 1.098,
+      "date": "2026-12-16",
+      "margin_money_yi": 119.1,
+      "pct_of_total_market_margin": 1.703,
+      "close": 300.0,
+      "balance_lots": 39701.0,
+      "avg_vol20_lots": 43203.1,
+      "clearance_days": 0.92,
+      "pct_of_own_market_cap": 1.151,
       "shares_outstanding": 3450205900.0
     },
     {
       "stock_id": "8299",
       "name": "群聯",
-      "date": "2026-12-15",
-      "margin_money_yi": 99.77,
-      "pct_of_total_market_margin": 1.432,
-      "close": 1420.0,
-      "balance_lots": 7026.0,
-      "avg_vol20_lots": 4517.9,
-      "clearance_days": 1.56,
-      "pct_of_own_market_cap": 3.173,
+      "date": "2026-12-16",
+      "margin_money_yi": 110.54,
+      "pct_of_total_market_margin": 1.58,
+      "close": 1560.0,
+      "balance_lots": 7086.0,
+      "avg_vol20_lots": 4521.2,
+      "clearance_days": 1.57,
+      "pct_of_own_market_cap": 3.2,
       "shares_outstanding": 221439300.0
     },
     {
-      "stock_id": "2317",
-      "name": "鴻海",
-      "date": "2026-12-15",
-      "margin_money_yi": 92.26,
-      "pct_of_total_market_margin": 1.324,
-      "close": 206.0,
-      "balance_lots": 44785.0,
-      "avg_vol20_lots": 41739.6,
-      "clearance_days": 1.07,
-      "pct_of_own_market_cap": 0.318,
-      "shares_outstanding": 14075746500.0
-    },
-    {
-      "stock_id": "2303",
-      "name": "聯電",
-      "date": "2026-12-15",
-      "margin_money_yi": 85.43,
-      "pct_of_total_market_margin": 1.226,
-      "close": 79.7,
-      "balance_lots": 107188.0,
-      "avg_vol20_lots": 123824.6,
-      "clearance_days": 0.87,
-      "pct_of_own_market_cap": 0.853,
-      "shares_outstanding": 12570093900.0
-    },
-    {
-      "stock_id": "2308",
-      "name": "台達電",
-      "date": "2026-12-15",
-      "margin_money_yi": 85.04,
-      "pct_of_total_market_margin": 1.22,
-      "close": 919.0,
-      "balance_lots": 9253.0,
-      "avg_vol20_lots": 19229.3,
-      "clearance_days": 0.48,
-      "pct_of_own_market_cap": 0.356,
-      "shares_outstanding": 2597543300.0
+      "stock_id": "2327",
+      "name": "國巨*",
+      "date": "2026-12-16",
+      "margin_money_yi": 110.31,
+      "pct_of_total_market_margin": 1.577,
+      "close": 336.5,
+      "balance_lots": 32782.0,
+      "avg_vol20_lots": 40646.3,
+      "clearance_days": 0.81,
+      "pct_of_own_market_cap": 6.356,
+      "shares_outstanding": 515782100.0
     },
     {
       "stock_id": "2383",
       "name": "台光電",
-      "date": "2026-12-15",
-      "margin_money_yi": 82.36,
-      "pct_of_total_market_margin": 1.182,
-      "close": 3550.0,
-      "balance_lots": 2320.0,
-      "avg_vol20_lots": 5268.5,
-      "clearance_days": 0.44,
-      "pct_of_own_market_cap": 0.647,
+      "date": "2026-12-16",
+      "margin_money_yi": 99.96,
+      "pct_of_total_market_margin": 1.429,
+      "close": 3775.0,
+      "balance_lots": 2648.0,
+      "avg_vol20_lots": 5234.0,
+      "clearance_days": 0.51,
+      "pct_of_own_market_cap": 0.739,
       "shares_outstanding": 358321100.0
+    },
+    {
+      "stock_id": "2317",
+      "name": "鴻海",
+      "date": "2026-12-16",
+      "margin_money_yi": 93.94,
+      "pct_of_total_market_margin": 1.343,
+      "close": 212.0,
+      "balance_lots": 44312.0,
+      "avg_vol20_lots": 42088.3,
+      "clearance_days": 1.05,
+      "pct_of_own_market_cap": 0.315,
+      "shares_outstanding": 14075746500.0
+    },
+    {
+      "stock_id": "2308",
+      "name": "台達電",
+      "date": "2026-12-16",
+      "margin_money_yi": 90.43,
+      "pct_of_total_market_margin": 1.293,
+      "close": 971.0,
+      "balance_lots": 9313.0,
+      "avg_vol20_lots": 19240.5,
+      "clearance_days": 0.48,
+      "pct_of_own_market_cap": 0.359,
+      "shares_outstanding": 2597543300.0
+    },
+    {
+      "stock_id": "2303",
+      "name": "聯電",
+      "date": "2026-12-16",
+      "margin_money_yi": 87.6,
+      "pct_of_total_market_margin": 1.252,
+      "close": 82.6,
+      "balance_lots": 106054.0,
+      "avg_vol20_lots": 123748.2,
+      "clearance_days": 0.86,
+      "pct_of_own_market_cap": 0.844,
+      "shares_outstanding": 12570093900.0
     },
     {
       "stock_id": "3653",
       "name": "健策",
-      "date": "2026-12-15",
-      "margin_money_yi": 72.48,
-      "pct_of_total_market_margin": 1.04,
-      "close": 4800.0,
-      "balance_lots": 1510.0,
-      "avg_vol20_lots": 1659.7,
-      "clearance_days": 0.91,
-      "pct_of_own_market_cap": 1.026,
+      "date": "2026-12-16",
+      "margin_money_yi": 80.23,
+      "pct_of_total_market_margin": 1.147,
+      "close": 5005.0,
+      "balance_lots": 1603.0,
+      "avg_vol20_lots": 1532.4,
+      "clearance_days": 1.05,
+      "pct_of_own_market_cap": 1.089,
       "shares_outstanding": 147203900.0
     },
     {
       "stock_id": "2344",
       "name": "華邦電",
-      "date": "2026-12-15",
-      "margin_money_yi": 71.39,
-      "pct_of_total_market_margin": 1.025,
-      "close": 93.5,
-      "balance_lots": 76348.0,
-      "avg_vol20_lots": 69050.5,
-      "clearance_days": 1.11,
-      "pct_of_own_market_cap": 1.617,
+      "date": "2026-12-16",
+      "margin_money_yi": 79.33,
+      "pct_of_total_market_margin": 1.134,
+      "close": 102.5,
+      "balance_lots": 77397.0,
+      "avg_vol20_lots": 70463.2,
+      "clearance_days": 1.1,
+      "pct_of_own_market_cap": 1.64,
       "shares_outstanding": 4720490800.0
     },
     {
       "stock_id": "3008",
       "name": "大立光",
-      "date": "2026-12-15",
-      "margin_money_yi": 69.83,
-      "pct_of_total_market_margin": 1.002,
-      "close": 3875.0,
-      "balance_lots": 1802.0,
-      "avg_vol20_lots": 2007.1,
-      "clearance_days": 0.9,
-      "pct_of_own_market_cap": 1.378,
+      "date": "2026-12-16",
+      "margin_money_yi": 75.61,
+      "pct_of_total_market_margin": 1.081,
+      "close": 4050.0,
+      "balance_lots": 1867.0,
+      "avg_vol20_lots": 1975.7,
+      "clearance_days": 0.94,
+      "pct_of_own_market_cap": 1.427,
       "shares_outstanding": 130798200.0
     },
     {
       "stock_id": "3017",
       "name": "奇鋐",
-      "date": "2026-12-15",
-      "margin_money_yi": 66.99,
-      "pct_of_total_market_margin": 0.961,
-      "close": 2205.0,
-      "balance_lots": 3038.0,
-      "avg_vol20_lots": 3783.8,
-      "clearance_days": 0.8,
-      "pct_of_own_market_cap": 0.747,
+      "date": "2026-12-16",
+      "margin_money_yi": 74.03,
+      "pct_of_total_market_margin": 1.059,
+      "close": 2360.0,
+      "balance_lots": 3137.0,
+      "avg_vol20_lots": 3720.9,
+      "clearance_days": 0.84,
+      "pct_of_own_market_cap": 0.771,
       "shares_outstanding": 406802100.0
-    },
-    {
-      "stock_id": "1303",
-      "name": "南亞",
-      "date": "2026-12-15",
-      "margin_money_yi": 63.94,
-      "pct_of_total_market_margin": 0.918,
-      "close": 186.5,
-      "balance_lots": 34286.0,
-      "avg_vol20_lots": 79636.1,
-      "clearance_days": 0.43,
-      "pct_of_own_market_cap": 0.432,
-      "shares_outstanding": 7930821600.0
     },
     {
       "stock_id": "3481",
       "name": "群創",
-      "date": "2026-12-15",
-      "margin_money_yi": 63.26,
-      "pct_of_total_market_margin": 0.908,
-      "close": 29.05,
-      "balance_lots": 217769.0,
-      "avg_vol20_lots": 108035.5,
-      "clearance_days": 2.02,
-      "pct_of_own_market_cap": 2.726,
+      "date": "2026-12-16",
+      "margin_money_yi": 68.2,
+      "pct_of_total_market_margin": 0.975,
+      "close": 31.6,
+      "balance_lots": 215814.0,
+      "avg_vol20_lots": 105758.0,
+      "clearance_days": 2.04,
+      "pct_of_own_market_cap": 2.701,
       "shares_outstanding": 7989197400.0
     },
     {
-      "stock_id": "3231",
-      "name": "緯創",
-      "date": "2026-12-15",
-      "margin_money_yi": 59.66,
-      "pct_of_total_market_margin": 0.856,
-      "close": 141.0,
-      "balance_lots": 42312.0,
-      "avg_vol20_lots": 24915.3,
-      "clearance_days": 1.7,
-      "pct_of_own_market_cap": 1.234,
-      "shares_outstanding": 3429842300.0
+      "stock_id": "6669",
+      "name": "緯穎",
+      "date": "2026-12-16",
+      "margin_money_yi": 67.14,
+      "pct_of_total_market_margin": 0.96,
+      "close": 1505.0,
+      "balance_lots": 4461.0,
+      "avg_vol20_lots": 4499.6,
+      "clearance_days": 0.99,
+      "pct_of_own_market_cap": 0.763,
+      "shares_outstanding": 584337000.0
+    },
+    {
+      "stock_id": "1303",
+      "name": "南亞",
+      "date": "2026-12-16",
+      "margin_money_yi": 66.65,
+      "pct_of_total_market_margin": 0.953,
+      "close": 196.0,
+      "balance_lots": 34004.0,
+      "avg_vol20_lots": 79014.0,
+      "clearance_days": 0.43,
+      "pct_of_own_market_cap": 0.429,
+      "shares_outstanding": 7930821600.0
     }
   ],
-  "leaderboard_top10_sum_pct_of_market": 28.853,
+  "leaderboard_top10_sum_pct_of_market": 30.647,
   "concentration_series": {
     "start_date": "2005-01-03",
-    "n_samples": 5396,
-    "current_value_pct": 28.854,
-    "current_percentile": 92.9,
+    "n_samples": 5397,
+    "current_value_pct": 30.649,
+    "current_percentile": 95.2,
     "data": [
       {
         "date": "2005-01-03",
@@ -3725,8 +3727,8 @@
       },
       {
         "date": "2007-10-18",
-        "top10_pct_of_market": 11.594,
-        "percentile": 50.3
+        "top10_pct_of_market": 11.117,
+        "percentile": 41.3
       },
       {
         "date": "2007-10-19",
@@ -3741,17 +3743,17 @@
       {
         "date": "2007-10-23",
         "top10_pct_of_market": 11.333,
-        "percentile": 44.9
+        "percentile": 45.0
       },
       {
         "date": "2007-10-24",
         "top10_pct_of_market": 11.252,
-        "percentile": 43.4
+        "percentile": 43.5
       },
       {
         "date": "2007-10-25",
         "top10_pct_of_market": 11.509,
-        "percentile": 48.8
+        "percentile": 48.9
       },
       {
         "date": "2007-10-26",
@@ -3776,17 +3778,17 @@
       {
         "date": "2007-11-01",
         "top10_pct_of_market": 11.552,
-        "percentile": 49.9
+        "percentile": 50.0
       },
       {
         "date": "2007-11-02",
         "top10_pct_of_market": 11.276,
-        "percentile": 43.7
+        "percentile": 43.8
       },
       {
         "date": "2007-11-05",
         "top10_pct_of_market": 11.409,
-        "percentile": 46.3
+        "percentile": 46.4
       },
       {
         "date": "2007-11-06",
@@ -3801,22 +3803,22 @@
       {
         "date": "2007-11-08",
         "top10_pct_of_market": 11.232,
-        "percentile": 42.6
+        "percentile": 42.7
       },
       {
         "date": "2007-11-09",
         "top10_pct_of_market": 11.541,
-        "percentile": 49.6
+        "percentile": 49.7
       },
       {
         "date": "2007-11-12",
         "top10_pct_of_market": 11.425,
-        "percentile": 46.7
+        "percentile": 46.8
       },
       {
         "date": "2007-11-13",
         "top10_pct_of_market": 11.579,
-        "percentile": 50.6
+        "percentile": 50.7
       },
       {
         "date": "2007-11-14",
@@ -3846,7 +3848,7 @@
       {
         "date": "2007-11-21",
         "top10_pct_of_market": 11.522,
-        "percentile": 48.6
+        "percentile": 48.7
       },
       {
         "date": "2007-11-22",
@@ -3856,7 +3858,7 @@
       {
         "date": "2007-11-23",
         "top10_pct_of_market": 11.485,
-        "percentile": 47.6
+        "percentile": 47.8
       },
       {
         "date": "2007-11-26",
@@ -3871,7 +3873,7 @@
       {
         "date": "2007-11-28",
         "top10_pct_of_market": 11.524,
-        "percentile": 48.5
+        "percentile": 48.7
       },
       {
         "date": "2007-11-29",
@@ -3911,17 +3913,17 @@
       {
         "date": "2007-12-10",
         "top10_pct_of_market": 11.582,
-        "percentile": 49.8
+        "percentile": 49.9
       },
       {
         "date": "2007-12-11",
         "top10_pct_of_market": 11.516,
-        "percentile": 47.7
+        "percentile": 47.8
       },
       {
         "date": "2007-12-12",
         "top10_pct_of_market": 11.448,
-        "percentile": 46.1
+        "percentile": 46.2
       },
       {
         "date": "2007-12-13",
@@ -3946,7 +3948,7 @@
       {
         "date": "2007-12-19",
         "top10_pct_of_market": 11.435,
-        "percentile": 45.9
+        "percentile": 46.0
       },
       {
         "date": "2007-12-20",
@@ -3956,12 +3958,12 @@
       {
         "date": "2007-12-21",
         "top10_pct_of_market": 11.242,
-        "percentile": 41.7
+        "percentile": 41.8
       },
       {
         "date": "2007-12-24",
         "top10_pct_of_market": 11.57,
-        "percentile": 50.1
+        "percentile": 50.2
       },
       {
         "date": "2007-12-25",
@@ -3971,12 +3973,12 @@
       {
         "date": "2007-12-26",
         "top10_pct_of_market": 11.435,
-        "percentile": 45.9
+        "percentile": 46.0
       },
       {
         "date": "2007-12-27",
         "top10_pct_of_market": 11.572,
-        "percentile": 50.1
+        "percentile": 50.3
       },
       {
         "date": "2007-12-28",
@@ -3996,17 +3998,17 @@
       {
         "date": "2008-01-03",
         "top10_pct_of_market": 11.588,
-        "percentile": 50.4
+        "percentile": 50.5
       },
       {
         "date": "2008-01-04",
         "top10_pct_of_market": 11.57,
-        "percentile": 49.8
+        "percentile": 49.9
       },
       {
         "date": "2008-01-07",
         "top10_pct_of_market": 11.16,
-        "percentile": 39.9
+        "percentile": 40.1
       },
       {
         "date": "2008-01-08",
@@ -4021,7 +4023,7 @@
       {
         "date": "2008-01-10",
         "top10_pct_of_market": 11.457,
-        "percentile": 46.5
+        "percentile": 46.6
       },
       {
         "date": "2008-01-11",
@@ -4061,17 +4063,17 @@
       {
         "date": "2008-01-22",
         "top10_pct_of_market": 11.499,
-        "percentile": 47.0
+        "percentile": 47.2
       },
       {
         "date": "2008-01-23",
         "top10_pct_of_market": 11.28,
-        "percentile": 41.8
+        "percentile": 42.0
       },
       {
         "date": "2008-01-24",
         "top10_pct_of_market": 11.571,
-        "percentile": 49.7
+        "percentile": 49.8
       },
       {
         "date": "2008-01-25",
@@ -4081,7 +4083,7 @@
       {
         "date": "2008-01-28",
         "top10_pct_of_market": 11.59,
-        "percentile": 50.3
+        "percentile": 50.5
       },
       {
         "date": "2008-01-29",
@@ -4106,12 +4108,12 @@
       {
         "date": "2008-02-12",
         "top10_pct_of_market": 11.423,
-        "percentile": 44.3
+        "percentile": 44.4
       },
       {
         "date": "2008-02-13",
         "top10_pct_of_market": 11.55,
-        "percentile": 48.6
+        "percentile": 48.8
       },
       {
         "date": "2008-02-14",
@@ -6226,27 +6228,27 @@
       {
         "date": "2009-10-20",
         "top10_pct_of_market": 11.546,
-        "percentile": 31.2
+        "percentile": 31.3
       },
       {
         "date": "2009-10-21",
         "top10_pct_of_market": 11.389,
-        "percentile": 27.9
+        "percentile": 28.0
       },
       {
         "date": "2009-10-22",
         "top10_pct_of_market": 11.312,
-        "percentile": 27.0
+        "percentile": 27.1
       },
       {
         "date": "2009-10-23",
         "top10_pct_of_market": 11.578,
-        "percentile": 32.3
+        "percentile": 32.4
       },
       {
         "date": "2009-10-26",
         "top10_pct_of_market": 11.519,
-        "percentile": 30.6
+        "percentile": 30.7
       },
       {
         "date": "2009-10-27",
@@ -6266,12 +6268,12 @@
       {
         "date": "2009-10-30",
         "top10_pct_of_market": 11.545,
-        "percentile": 31.2
+        "percentile": 31.3
       },
       {
         "date": "2009-11-02",
         "top10_pct_of_market": 11.509,
-        "percentile": 30.2
+        "percentile": 30.3
       },
       {
         "date": "2009-11-03",
@@ -6286,12 +6288,12 @@
       {
         "date": "2009-11-05",
         "top10_pct_of_market": 11.45,
-        "percentile": 29.2
+        "percentile": 29.3
       },
       {
         "date": "2009-11-06",
         "top10_pct_of_market": 11.483,
-        "percentile": 29.8
+        "percentile": 29.9
       },
       {
         "date": "2009-11-09",
@@ -6301,32 +6303,32 @@
       {
         "date": "2009-11-10",
         "top10_pct_of_market": 11.479,
-        "percentile": 29.7
+        "percentile": 29.8
       },
       {
         "date": "2009-11-11",
         "top10_pct_of_market": 11.489,
-        "percentile": 30.0
+        "percentile": 30.1
       },
       {
         "date": "2009-11-12",
         "top10_pct_of_market": 11.524,
-        "percentile": 31.1
+        "percentile": 31.2
       },
       {
         "date": "2009-11-13",
         "top10_pct_of_market": 11.517,
-        "percentile": 30.7
+        "percentile": 30.8
       },
       {
         "date": "2009-11-16",
         "top10_pct_of_market": 11.426,
-        "percentile": 28.4
+        "percentile": 28.5
       },
       {
         "date": "2009-11-17",
         "top10_pct_of_market": 11.173,
-        "percentile": 24.9
+        "percentile": 25.0
       },
       {
         "date": "2009-11-18",
@@ -6356,7 +6358,7 @@
       {
         "date": "2009-11-25",
         "top10_pct_of_market": 11.117,
-        "percentile": 24.4
+        "percentile": 24.5
       },
       {
         "date": "2009-11-26",
@@ -7096,12 +7098,12 @@
       {
         "date": "2010-07-02",
         "top10_pct_of_market": 11.27,
-        "percentile": 34.4
+        "percentile": 34.5
       },
       {
         "date": "2010-07-05",
         "top10_pct_of_market": 11.451,
-        "percentile": 37.2
+        "percentile": 37.3
       },
       {
         "date": "2010-07-06",
@@ -7111,7 +7113,7 @@
       {
         "date": "2010-07-07",
         "top10_pct_of_market": 11.521,
-        "percentile": 38.8
+        "percentile": 38.9
       },
       {
         "date": "2010-07-08",
@@ -7146,7 +7148,7 @@
       {
         "date": "2010-07-16",
         "top10_pct_of_market": 11.571,
-        "percentile": 40.1
+        "percentile": 40.2
       },
       {
         "date": "2010-07-19",
@@ -7176,17 +7178,17 @@
       {
         "date": "2010-07-26",
         "top10_pct_of_market": 11.524,
-        "percentile": 38.7
+        "percentile": 38.8
       },
       {
         "date": "2010-07-27",
         "top10_pct_of_market": 11.206,
-        "percentile": 33.1
+        "percentile": 33.2
       },
       {
         "date": "2010-07-28",
         "top10_pct_of_market": 11.516,
-        "percentile": 38.3
+        "percentile": 38.4
       },
       {
         "date": "2010-07-29",
@@ -7206,7 +7208,7 @@
       {
         "date": "2010-08-03",
         "top10_pct_of_market": 11.563,
-        "percentile": 39.8
+        "percentile": 39.9
       },
       {
         "date": "2010-08-04",
@@ -7226,27 +7228,27 @@
       {
         "date": "2010-08-09",
         "top10_pct_of_market": 11.566,
-        "percentile": 40.0
+        "percentile": 40.1
       },
       {
         "date": "2010-08-10",
         "top10_pct_of_market": 11.339,
-        "percentile": 34.8
+        "percentile": 34.9
       },
       {
         "date": "2010-08-11",
         "top10_pct_of_market": 11.184,
-        "percentile": 32.7
+        "percentile": 32.8
       },
       {
         "date": "2010-08-12",
         "top10_pct_of_market": 11.268,
-        "percentile": 33.9
+        "percentile": 34.0
       },
       {
         "date": "2010-08-13",
         "top10_pct_of_market": 11.273,
-        "percentile": 34.0
+        "percentile": 34.1
       },
       {
         "date": "2010-08-16",
@@ -7261,17 +7263,17 @@
       {
         "date": "2010-08-18",
         "top10_pct_of_market": 11.145,
-        "percentile": 32.1
+        "percentile": 32.2
       },
       {
         "date": "2010-08-19",
         "top10_pct_of_market": 11.311,
-        "percentile": 34.7
+        "percentile": 34.8
       },
       {
         "date": "2010-08-20",
         "top10_pct_of_market": 11.212,
-        "percentile": 33.0
+        "percentile": 33.1
       },
       {
         "date": "2010-08-23",
@@ -7321,12 +7323,12 @@
       {
         "date": "2010-09-03",
         "top10_pct_of_market": 11.477,
-        "percentile": 38.0
+        "percentile": 38.1
       },
       {
         "date": "2010-09-06",
         "top10_pct_of_market": 11.33,
-        "percentile": 35.3
+        "percentile": 35.4
       },
       {
         "date": "2010-09-07",
@@ -7336,7 +7338,7 @@
       {
         "date": "2010-09-08",
         "top10_pct_of_market": 11.282,
-        "percentile": 34.8
+        "percentile": 34.9
       },
       {
         "date": "2010-09-09",
@@ -7346,12 +7348,12 @@
       {
         "date": "2010-09-10",
         "top10_pct_of_market": 11.427,
-        "percentile": 37.1
+        "percentile": 37.2
       },
       {
         "date": "2010-09-13",
         "top10_pct_of_market": 11.546,
-        "percentile": 40.6
+        "percentile": 40.7
       },
       {
         "date": "2010-09-14",
@@ -7371,7 +7373,7 @@
       {
         "date": "2010-09-17",
         "top10_pct_of_market": 11.577,
-        "percentile": 41.7
+        "percentile": 41.8
       },
       {
         "date": "2010-09-20",
@@ -7381,7 +7383,7 @@
       {
         "date": "2010-09-21",
         "top10_pct_of_market": 11.518,
-        "percentile": 39.5
+        "percentile": 39.6
       },
       {
         "date": "2010-09-23",
@@ -7391,12 +7393,12 @@
       {
         "date": "2010-09-24",
         "top10_pct_of_market": 11.592,
-        "percentile": 42.2
+        "percentile": 42.3
       },
       {
         "date": "2010-09-27",
         "top10_pct_of_market": 11.589,
-        "percentile": 42.1
+        "percentile": 42.2
       },
       {
         "date": "2010-09-28",
@@ -7421,12 +7423,12 @@
       {
         "date": "2010-10-04",
         "top10_pct_of_market": 11.405,
-        "percentile": 36.1
+        "percentile": 36.2
       },
       {
         "date": "2010-10-05",
         "top10_pct_of_market": 11.479,
-        "percentile": 38.2
+        "percentile": 38.3
       },
       {
         "date": "2010-10-06",
@@ -7446,12 +7448,12 @@
       {
         "date": "2010-10-11",
         "top10_pct_of_market": 11.565,
-        "percentile": 40.9
+        "percentile": 41.0
       },
       {
         "date": "2010-10-12",
         "top10_pct_of_market": 11.509,
-        "percentile": 38.9
+        "percentile": 39.0
       },
       {
         "date": "2010-10-13",
@@ -7461,27 +7463,27 @@
       {
         "date": "2010-10-14",
         "top10_pct_of_market": 11.564,
-        "percentile": 40.9
+        "percentile": 41.0
       },
       {
         "date": "2010-10-15",
         "top10_pct_of_market": 11.344,
-        "percentile": 35.2
+        "percentile": 35.3
       },
       {
         "date": "2010-10-18",
         "top10_pct_of_market": 11.139,
-        "percentile": 31.9
+        "percentile": 32.0
       },
       {
         "date": "2010-10-19",
         "top10_pct_of_market": 11.293,
-        "percentile": 34.3
+        "percentile": 34.4
       },
       {
         "date": "2010-10-20",
         "top10_pct_of_market": 11.482,
-        "percentile": 38.3
+        "percentile": 38.4
       },
       {
         "date": "2010-10-21",
@@ -7491,7 +7493,7 @@
       {
         "date": "2010-10-22",
         "top10_pct_of_market": 11.454,
-        "percentile": 37.5
+        "percentile": 37.6
       },
       {
         "date": "2010-10-25",
@@ -7896,22 +7898,22 @@
       {
         "date": "2011-02-22",
         "top10_pct_of_market": 11.426,
-        "percentile": 34.7
+        "percentile": 34.8
       },
       {
         "date": "2011-02-23",
         "top10_pct_of_market": 11.346,
-        "percentile": 33.4
+        "percentile": 33.5
       },
       {
         "date": "2011-02-24",
         "top10_pct_of_market": 11.335,
-        "percentile": 33.0
+        "percentile": 33.1
       },
       {
         "date": "2011-02-25",
         "top10_pct_of_market": 11.579,
-        "percentile": 40.1
+        "percentile": 40.2
       },
       {
         "date": "2011-03-01",
@@ -7961,7 +7963,7 @@
       {
         "date": "2011-03-14",
         "top10_pct_of_market": 11.288,
-        "percentile": 32.1
+        "percentile": 32.2
       },
       {
         "date": "2011-03-15",
@@ -7971,27 +7973,27 @@
       {
         "date": "2011-03-16",
         "top10_pct_of_market": 11.122,
-        "percentile": 29.6
+        "percentile": 29.7
       },
       {
         "date": "2011-03-17",
         "top10_pct_of_market": 11.284,
-        "percentile": 32.2
+        "percentile": 32.3
       },
       {
         "date": "2011-03-18",
         "top10_pct_of_market": 11.466,
-        "percentile": 35.9
+        "percentile": 36.0
       },
       {
         "date": "2011-03-21",
         "top10_pct_of_market": 11.487,
-        "percentile": 36.7
+        "percentile": 36.8
       },
       {
         "date": "2011-03-22",
         "top10_pct_of_market": 11.576,
-        "percentile": 39.9
+        "percentile": 40.0
       },
       {
         "date": "2011-03-23",
@@ -8011,17 +8013,17 @@
       {
         "date": "2011-03-28",
         "top10_pct_of_market": 11.476,
-        "percentile": 35.9
+        "percentile": 36.0
       },
       {
         "date": "2011-03-29",
         "top10_pct_of_market": 11.531,
-        "percentile": 38.3
+        "percentile": 38.4
       },
       {
         "date": "2011-03-30",
         "top10_pct_of_market": 11.457,
-        "percentile": 35.5
+        "percentile": 35.6
       },
       {
         "date": "2011-03-31",
@@ -8031,7 +8033,7 @@
       {
         "date": "2011-04-01",
         "top10_pct_of_market": 11.587,
-        "percentile": 40.4
+        "percentile": 40.5
       },
       {
         "date": "2011-04-06",
@@ -8051,12 +8053,12 @@
       {
         "date": "2011-04-11",
         "top10_pct_of_market": 11.482,
-        "percentile": 36.4
+        "percentile": 36.5
       },
       {
         "date": "2011-04-12",
         "top10_pct_of_market": 11.259,
-        "percentile": 31.3
+        "percentile": 31.4
       },
       {
         "date": "2011-04-13",
@@ -8086,12 +8088,12 @@
       {
         "date": "2011-04-20",
         "top10_pct_of_market": 11.141,
-        "percentile": 29.7
+        "percentile": 29.8
       },
       {
         "date": "2011-04-21",
         "top10_pct_of_market": 11.139,
-        "percentile": 29.6
+        "percentile": 29.7
       },
       {
         "date": "2011-04-22",
@@ -8111,7 +8113,7 @@
       {
         "date": "2011-04-27",
         "top10_pct_of_market": 11.183,
-        "percentile": 30.5
+        "percentile": 30.6
       },
       {
         "date": "2011-04-28",
@@ -8131,7 +8133,7 @@
       {
         "date": "2011-05-04",
         "top10_pct_of_market": 11.124,
-        "percentile": 29.5
+        "percentile": 29.6
       },
       {
         "date": "2011-05-05",
@@ -8146,7 +8148,7 @@
       {
         "date": "2011-05-09",
         "top10_pct_of_market": 11.203,
-        "percentile": 30.9
+        "percentile": 31.0
       },
       {
         "date": "2011-05-10",
@@ -8216,7 +8218,7 @@
       {
         "date": "2011-05-27",
         "top10_pct_of_market": 11.209,
-        "percentile": 31.7
+        "percentile": 31.8
       },
       {
         "date": "2011-05-30",
@@ -8231,7 +8233,7 @@
       {
         "date": "2011-06-01",
         "top10_pct_of_market": 11.549,
-        "percentile": 40.2
+        "percentile": 40.3
       },
       {
         "date": "2011-06-02",
@@ -8241,12 +8243,12 @@
       {
         "date": "2011-06-03",
         "top10_pct_of_market": 11.419,
-        "percentile": 35.6
+        "percentile": 35.7
       },
       {
         "date": "2011-06-07",
         "top10_pct_of_market": 11.338,
-        "percentile": 33.9
+        "percentile": 34.0
       },
       {
         "date": "2011-06-08",
@@ -8336,12 +8338,12 @@
       {
         "date": "2011-07-01",
         "top10_pct_of_market": 11.122,
-        "percentile": 30.3
+        "percentile": 30.4
       },
       {
         "date": "2011-07-04",
         "top10_pct_of_market": 11.148,
-        "percentile": 31.1
+        "percentile": 31.2
       },
       {
         "date": "2011-07-05",
@@ -8546,17 +8548,17 @@
       {
         "date": "2011-08-30",
         "top10_pct_of_market": 11.324,
-        "percentile": 36.1
+        "percentile": 36.2
       },
       {
         "date": "2011-08-31",
         "top10_pct_of_market": 11.398,
-        "percentile": 37.4
+        "percentile": 37.5
       },
       {
         "date": "2011-09-01",
         "top10_pct_of_market": 11.355,
-        "percentile": 37.0
+        "percentile": 37.1
       },
       {
         "date": "2011-09-02",
@@ -8571,7 +8573,7 @@
       {
         "date": "2011-09-06",
         "top10_pct_of_market": 11.163,
-        "percentile": 33.0
+        "percentile": 33.1
       },
       {
         "date": "2011-09-07",
@@ -8631,12 +8633,12 @@
       {
         "date": "2011-09-23",
         "top10_pct_of_market": 11.564,
-        "percentile": 42.6
+        "percentile": 42.7
       },
       {
         "date": "2011-09-26",
         "top10_pct_of_market": 11.412,
-        "percentile": 37.6
+        "percentile": 37.7
       },
       {
         "date": "2011-09-27",
@@ -9361,12 +9363,12 @@
       {
         "date": "2012-04-27",
         "top10_pct_of_market": 11.514,
-        "percentile": 37.5
+        "percentile": 37.6
       },
       {
         "date": "2012-04-30",
         "top10_pct_of_market": 11.53,
-        "percentile": 38.4
+        "percentile": 38.5
       },
       {
         "date": "2012-05-02",
@@ -9486,7 +9488,7 @@
       {
         "date": "2012-06-04",
         "top10_pct_of_market": 11.585,
-        "percentile": 40.0
+        "percentile": 40.1
       },
       {
         "date": "2012-06-05",
@@ -9676,7 +9678,7 @@
       {
         "date": "2012-07-26",
         "top10_pct_of_market": 11.585,
-        "percentile": 39.3
+        "percentile": 39.4
       },
       {
         "date": "2012-07-27",
@@ -9716,17 +9718,17 @@
       {
         "date": "2012-08-08",
         "top10_pct_of_market": 11.419,
-        "percentile": 33.5
+        "percentile": 33.6
       },
       {
         "date": "2012-08-09",
         "top10_pct_of_market": 11.43,
-        "percentile": 33.9
+        "percentile": 34.0
       },
       {
         "date": "2012-08-10",
         "top10_pct_of_market": 11.425,
-        "percentile": 33.7
+        "percentile": 33.8
       },
       {
         "date": "2012-08-13",
@@ -9756,17 +9758,17 @@
       {
         "date": "2012-08-20",
         "top10_pct_of_market": 11.207,
-        "percentile": 29.6
+        "percentile": 29.7
       },
       {
         "date": "2012-08-21",
         "top10_pct_of_market": 11.276,
-        "percentile": 30.8
+        "percentile": 30.9
       },
       {
         "date": "2012-08-22",
         "top10_pct_of_market": 11.325,
-        "percentile": 31.7
+        "percentile": 31.8
       },
       {
         "date": "2012-08-23",
@@ -9776,12 +9778,12 @@
       {
         "date": "2012-08-24",
         "top10_pct_of_market": 11.34,
-        "percentile": 32.2
+        "percentile": 32.3
       },
       {
         "date": "2012-08-27",
         "top10_pct_of_market": 11.431,
-        "percentile": 34.2
+        "percentile": 34.3
       },
       {
         "date": "2012-08-28",
@@ -9791,7 +9793,7 @@
       {
         "date": "2012-08-29",
         "top10_pct_of_market": 11.344,
-        "percentile": 32.3
+        "percentile": 32.4
       },
       {
         "date": "2012-08-30",
@@ -9801,7 +9803,7 @@
       {
         "date": "2012-08-31",
         "top10_pct_of_market": 11.523,
-        "percentile": 37.2
+        "percentile": 37.3
       },
       {
         "date": "2012-09-03",
@@ -9826,7 +9828,7 @@
       {
         "date": "2012-09-07",
         "top10_pct_of_market": 11.511,
-        "percentile": 36.4
+        "percentile": 36.5
       },
       {
         "date": "2012-09-10",
@@ -11596,7 +11598,7 @@
       {
         "date": "2014-02-18",
         "top10_pct_of_market": 11.468,
-        "percentile": 29.7
+        "percentile": 29.8
       },
       {
         "date": "2014-02-19",
@@ -11606,12 +11608,12 @@
       {
         "date": "2014-02-20",
         "top10_pct_of_market": 11.185,
-        "percentile": 24.5
+        "percentile": 24.6
       },
       {
         "date": "2014-02-21",
         "top10_pct_of_market": 11.511,
-        "percentile": 30.8
+        "percentile": 30.9
       },
       {
         "date": "2014-02-24",
@@ -11621,7 +11623,7 @@
       {
         "date": "2014-02-25",
         "top10_pct_of_market": 11.391,
-        "percentile": 27.8
+        "percentile": 27.9
       },
       {
         "date": "2014-02-26",
@@ -11631,7 +11633,7 @@
       {
         "date": "2014-02-27",
         "top10_pct_of_market": 11.342,
-        "percentile": 27.1
+        "percentile": 27.2
       },
       {
         "date": "2014-03-03",
@@ -11641,7 +11643,7 @@
       {
         "date": "2014-03-04",
         "top10_pct_of_market": 11.234,
-        "percentile": 25.2
+        "percentile": 25.3
       },
       {
         "date": "2014-03-05",
@@ -11656,7 +11658,7 @@
       {
         "date": "2014-03-07",
         "top10_pct_of_market": 11.234,
-        "percentile": 25.2
+        "percentile": 25.3
       },
       {
         "date": "2014-03-10",
@@ -11666,7 +11668,7 @@
       {
         "date": "2014-03-11",
         "top10_pct_of_market": 11.19,
-        "percentile": 24.5
+        "percentile": 24.6
       },
       {
         "date": "2014-03-12",
@@ -11691,7 +11693,7 @@
       {
         "date": "2014-03-18",
         "top10_pct_of_market": 11.284,
-        "percentile": 26.2
+        "percentile": 26.3
       },
       {
         "date": "2014-03-19",
@@ -11851,12 +11853,12 @@
       {
         "date": "2014-05-05",
         "top10_pct_of_market": 11.166,
-        "percentile": 25.1
+        "percentile": 25.2
       },
       {
         "date": "2014-05-06",
         "top10_pct_of_market": 11.283,
-        "percentile": 27.2
+        "percentile": 27.3
       },
       {
         "date": "2014-05-07",
@@ -11901,17 +11903,17 @@
       {
         "date": "2014-05-19",
         "top10_pct_of_market": 11.257,
-        "percentile": 26.8
+        "percentile": 26.9
       },
       {
         "date": "2014-05-20",
         "top10_pct_of_market": 11.204,
-        "percentile": 25.9
+        "percentile": 26.0
       },
       {
         "date": "2014-05-21",
         "top10_pct_of_market": 11.171,
-        "percentile": 25.4
+        "percentile": 25.5
       },
       {
         "date": "2014-05-22",
@@ -11931,12 +11933,12 @@
       {
         "date": "2014-05-27",
         "top10_pct_of_market": 11.262,
-        "percentile": 27.0
+        "percentile": 27.1
       },
       {
         "date": "2014-05-28",
         "top10_pct_of_market": 11.327,
-        "percentile": 28.3
+        "percentile": 28.4
       },
       {
         "date": "2014-05-29",
@@ -11946,7 +11948,7 @@
       {
         "date": "2014-05-30",
         "top10_pct_of_market": 11.458,
-        "percentile": 31.5
+        "percentile": 31.6
       },
       {
         "date": "2014-06-03",
@@ -11981,7 +11983,7 @@
       {
         "date": "2014-06-11",
         "top10_pct_of_market": 11.528,
-        "percentile": 33.8
+        "percentile": 33.9
       },
       {
         "date": "2014-06-12",
@@ -12006,7 +12008,7 @@
       {
         "date": "2014-06-18",
         "top10_pct_of_market": 11.304,
-        "percentile": 27.7
+        "percentile": 27.8
       },
       {
         "date": "2014-06-19",
@@ -12016,22 +12018,22 @@
       {
         "date": "2014-06-20",
         "top10_pct_of_market": 11.4,
-        "percentile": 29.8
+        "percentile": 29.9
       },
       {
         "date": "2014-06-23",
         "top10_pct_of_market": 11.178,
-        "percentile": 25.3
+        "percentile": 25.4
       },
       {
         "date": "2014-06-24",
         "top10_pct_of_market": 11.336,
-        "percentile": 28.5
+        "percentile": 28.6
       },
       {
         "date": "2014-06-25",
         "top10_pct_of_market": 11.377,
-        "percentile": 29.5
+        "percentile": 29.6
       },
       {
         "date": "2014-06-26",
@@ -12056,12 +12058,12 @@
       {
         "date": "2014-07-02",
         "top10_pct_of_market": 11.456,
-        "percentile": 31.6
+        "percentile": 31.7
       },
       {
         "date": "2014-07-03",
         "top10_pct_of_market": 11.502,
-        "percentile": 32.9
+        "percentile": 33.0
       },
       {
         "date": "2014-07-04",
@@ -12071,7 +12073,7 @@
       {
         "date": "2014-07-07",
         "top10_pct_of_market": 11.391,
-        "percentile": 29.6
+        "percentile": 29.7
       },
       {
         "date": "2014-07-08",
@@ -12086,7 +12088,7 @@
       {
         "date": "2014-07-10",
         "top10_pct_of_market": 11.249,
-        "percentile": 26.4
+        "percentile": 26.5
       },
       {
         "date": "2014-07-11",
@@ -12106,7 +12108,7 @@
       {
         "date": "2014-07-16",
         "top10_pct_of_market": 11.522,
-        "percentile": 33.9
+        "percentile": 34.0
       },
       {
         "date": "2014-07-17",
@@ -12146,7 +12148,7 @@
       {
         "date": "2014-07-29",
         "top10_pct_of_market": 11.505,
-        "percentile": 32.9
+        "percentile": 33.0
       },
       {
         "date": "2014-07-30",
@@ -12161,7 +12163,7 @@
       {
         "date": "2014-08-01",
         "top10_pct_of_market": 11.491,
-        "percentile": 32.7
+        "percentile": 32.8
       },
       {
         "date": "2014-08-04",
@@ -12171,17 +12173,17 @@
       {
         "date": "2014-08-05",
         "top10_pct_of_market": 11.535,
-        "percentile": 34.4
+        "percentile": 34.5
       },
       {
         "date": "2014-08-06",
         "top10_pct_of_market": 11.375,
-        "percentile": 29.3
+        "percentile": 29.4
       },
       {
         "date": "2014-08-07",
         "top10_pct_of_market": 11.335,
-        "percentile": 28.2
+        "percentile": 28.3
       },
       {
         "date": "2014-08-08",
@@ -12231,7 +12233,7 @@
       {
         "date": "2014-08-21",
         "top10_pct_of_market": 11.435,
-        "percentile": 31.0
+        "percentile": 31.1
       },
       {
         "date": "2014-08-22",
@@ -12406,7 +12408,7 @@
       {
         "date": "2014-10-13",
         "top10_pct_of_market": 11.537,
-        "percentile": 34.0
+        "percentile": 34.1
       },
       {
         "date": "2014-10-14",
@@ -13986,7 +13988,7 @@
       {
         "date": "2016-01-21",
         "top10_pct_of_market": 11.571,
-        "percentile": 31.0
+        "percentile": 31.1
       },
       {
         "date": "2016-01-22",
@@ -14256,7 +14258,7 @@
       {
         "date": "2016-04-19",
         "top10_pct_of_market": 11.287,
-        "percentile": 23.2
+        "percentile": 23.3
       },
       {
         "date": "2016-04-20",
@@ -14271,7 +14273,7 @@
       {
         "date": "2016-04-22",
         "top10_pct_of_market": 11.297,
-        "percentile": 23.4
+        "percentile": 23.5
       },
       {
         "date": "2016-04-25",
@@ -14296,17 +14298,17 @@
       {
         "date": "2016-04-29",
         "top10_pct_of_market": 11.285,
-        "percentile": 23.3
+        "percentile": 23.4
       },
       {
         "date": "2016-05-03",
         "top10_pct_of_market": 11.246,
-        "percentile": 22.3
+        "percentile": 22.4
       },
       {
         "date": "2016-05-04",
         "top10_pct_of_market": 11.22,
-        "percentile": 22.0
+        "percentile": 22.1
       },
       {
         "date": "2016-05-05",
@@ -14326,7 +14328,7 @@
       {
         "date": "2016-05-10",
         "top10_pct_of_market": 11.433,
-        "percentile": 27.0
+        "percentile": 27.1
       },
       {
         "date": "2016-05-11",
@@ -14441,7 +14443,7 @@
       {
         "date": "2016-06-13",
         "top10_pct_of_market": 11.441,
-        "percentile": 27.1
+        "percentile": 27.2
       },
       {
         "date": "2016-06-14",
@@ -14456,7 +14458,7 @@
       {
         "date": "2016-06-16",
         "top10_pct_of_market": 11.434,
-        "percentile": 26.9
+        "percentile": 27.0
       },
       {
         "date": "2016-06-17",
@@ -14481,7 +14483,7 @@
       {
         "date": "2016-06-23",
         "top10_pct_of_market": 11.4,
-        "percentile": 25.8
+        "percentile": 25.9
       },
       {
         "date": "2016-06-24",
@@ -14606,7 +14608,7 @@
       {
         "date": "2016-07-29",
         "top10_pct_of_market": 11.586,
-        "percentile": 31.5
+        "percentile": 31.6
       },
       {
         "date": "2016-08-01",
@@ -14616,7 +14618,7 @@
       {
         "date": "2016-08-02",
         "top10_pct_of_market": 11.26,
-        "percentile": 22.3
+        "percentile": 22.4
       },
       {
         "date": "2016-08-03",
@@ -14641,12 +14643,12 @@
       {
         "date": "2016-08-09",
         "top10_pct_of_market": 11.424,
-        "percentile": 26.3
+        "percentile": 26.4
       },
       {
         "date": "2016-08-10",
         "top10_pct_of_market": 11.362,
-        "percentile": 24.9
+        "percentile": 25.0
       },
       {
         "date": "2016-08-11",
@@ -14656,22 +14658,22 @@
       {
         "date": "2016-08-12",
         "top10_pct_of_market": 11.368,
-        "percentile": 25.1
+        "percentile": 25.2
       },
       {
         "date": "2016-08-15",
         "top10_pct_of_market": 11.462,
-        "percentile": 27.7
+        "percentile": 27.8
       },
       {
         "date": "2016-08-16",
         "top10_pct_of_market": 11.365,
-        "percentile": 25.0
+        "percentile": 25.1
       },
       {
         "date": "2016-08-17",
         "top10_pct_of_market": 11.383,
-        "percentile": 25.4
+        "percentile": 25.5
       },
       {
         "date": "2016-08-18",
@@ -14731,12 +14733,12 @@
       {
         "date": "2016-09-02",
         "top10_pct_of_market": 11.222,
-        "percentile": 21.4
+        "percentile": 21.5
       },
       {
         "date": "2016-09-05",
         "top10_pct_of_market": 11.461,
-        "percentile": 27.7
+        "percentile": 27.8
       },
       {
         "date": "2016-09-06",
@@ -16316,17 +16318,17 @@
       {
         "date": "2017-12-15",
         "top10_pct_of_market": 11.456,
-        "percentile": 24.8
+        "percentile": 24.9
       },
       {
         "date": "2017-12-18",
         "top10_pct_of_market": 11.357,
-        "percentile": 22.3
+        "percentile": 22.4
       },
       {
         "date": "2017-12-19",
         "top10_pct_of_market": 11.45,
-        "percentile": 24.6
+        "percentile": 24.7
       },
       {
         "date": "2017-12-20",
@@ -16336,7 +16338,7 @@
       {
         "date": "2017-12-21",
         "top10_pct_of_market": 11.394,
-        "percentile": 23.0
+        "percentile": 23.1
       },
       {
         "date": "2017-12-22",
@@ -16361,22 +16363,22 @@
       {
         "date": "2017-12-28",
         "top10_pct_of_market": 11.305,
-        "percentile": 21.1
+        "percentile": 21.2
       },
       {
         "date": "2017-12-29",
         "top10_pct_of_market": 11.285,
-        "percentile": 20.7
+        "percentile": 20.8
       },
       {
         "date": "2018-01-02",
         "top10_pct_of_market": 11.437,
-        "percentile": 24.6
+        "percentile": 24.7
       },
       {
         "date": "2018-01-03",
         "top10_pct_of_market": 11.588,
-        "percentile": 29.0
+        "percentile": 29.1
       },
       {
         "date": "2018-01-04",
@@ -16741,7 +16743,7 @@
       {
         "date": "2018-04-27",
         "top10_pct_of_market": 11.319,
-        "percentile": 20.9
+        "percentile": 21.0
       },
       {
         "date": "2018-04-30",
@@ -17426,7 +17428,7 @@
       {
         "date": "2018-11-12",
         "top10_pct_of_market": 11.404,
-        "percentile": 22.3
+        "percentile": 22.4
       },
       {
         "date": "2018-11-13",
@@ -27257,6 +27259,11 @@
         "date": "2026-12-15",
         "top10_pct_of_market": 28.854,
         "percentile": 92.9
+      },
+      {
+        "date": "2026-12-16",
+        "top10_pct_of_market": 30.649,
+        "percentile": 95.2
       }
     ]
   }
