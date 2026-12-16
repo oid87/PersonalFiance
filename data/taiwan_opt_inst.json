@@ -7364,6 +7364,15 @@
       "put_dealer": -8550,
       "put_trust": 249,
       "put_foreign": 119
+    },
+    {
+      "date": "2026-12-16",
+      "call_dealer": 0,
+      "call_trust": 0,
+      "call_foreign": 0,
+      "put_dealer": 0,
+      "put_trust": 0,
+      "put_foreign": 0
     }
   ]
 }
