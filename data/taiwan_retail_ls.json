@@ -10566,11 +10566,11 @@
       "mtx_total_oi": 35624,
       "mtx_close": 39071,
       "mtx_volume": 287923,
-      "tmf_ratio": 32.2,
-      "tmf_retail_net": 28828,
-      "tmf_total_oi": 89526,
-      "tmf_close": 39066,
-      "tmf_volume": 626962
+      "tmf_ratio": null,
+      "tmf_retail_net": null,
+      "tmf_total_oi": null,
+      "tmf_close": null,
+      "tmf_volume": null
     },
     {
       "date": "2026-12-09",
@@ -10579,11 +10579,11 @@
       "mtx_total_oi": 35691,
       "mtx_close": 38637,
       "mtx_volume": 250618,
-      "tmf_ratio": 34.41,
-      "tmf_retail_net": 31521,
-      "tmf_total_oi": 91614,
-      "tmf_close": 38639,
-      "tmf_volume": 529942
+      "tmf_ratio": null,
+      "tmf_retail_net": null,
+      "tmf_total_oi": null,
+      "tmf_close": null,
+      "tmf_volume": null
     },
     {
       "date": "2026-12-10",
@@ -10592,11 +10592,11 @@
       "mtx_total_oi": 33147,
       "mtx_close": 38934,
       "mtx_volume": 290486,
-      "tmf_ratio": 34.71,
-      "tmf_retail_net": 31891,
-      "tmf_total_oi": 91869,
-      "tmf_close": 38931,
-      "tmf_volume": 644669
+      "tmf_ratio": null,
+      "tmf_retail_net": null,
+      "tmf_total_oi": null,
+      "tmf_close": null,
+      "tmf_volume": null
     },
     {
       "date": "2026-12-11",
@@ -10605,11 +10605,11 @@
       "mtx_total_oi": 34289,
       "mtx_close": 36547,
       "mtx_volume": 342068,
-      "tmf_ratio": 50.51,
-      "tmf_retail_net": 47787,
-      "tmf_total_oi": 94606,
-      "tmf_close": 36543,
-      "tmf_volume": 758651
+      "tmf_ratio": null,
+      "tmf_retail_net": null,
+      "tmf_total_oi": null,
+      "tmf_close": null,
+      "tmf_volume": null
     },
     {
       "date": "2026-12-14",
@@ -10618,11 +10618,11 @@
       "mtx_total_oi": 29504,
       "mtx_close": 37070,
       "mtx_volume": 288338,
-      "tmf_ratio": 36.93,
-      "tmf_retail_net": 33525,
-      "tmf_total_oi": 90786,
-      "tmf_close": 37070,
-      "tmf_volume": 635051
+      "tmf_ratio": null,
+      "tmf_retail_net": null,
+      "tmf_total_oi": null,
+      "tmf_close": null,
+      "tmf_volume": null
     },
     {
       "date": "2026-12-15",
@@ -10631,11 +10631,11 @@
       "mtx_total_oi": 32118,
       "mtx_close": 35964,
       "mtx_volume": 288006,
-      "tmf_ratio": 47.34,
-      "tmf_retail_net": 47781,
-      "tmf_total_oi": 100931,
-      "tmf_close": 35976,
-      "tmf_volume": 579601
+      "tmf_ratio": null,
+      "tmf_retail_net": null,
+      "tmf_total_oi": null,
+      "tmf_close": null,
+      "tmf_volume": null
     },
     {
       "date": "2026-12-16",
@@ -10644,11 +10644,11 @@
       "mtx_total_oi": 27991,
       "mtx_close": 36825,
       "mtx_volume": 364051,
-      "tmf_ratio": 20.5,
-      "tmf_retail_net": 17740,
-      "tmf_total_oi": 86532,
-      "tmf_close": 36824,
-      "tmf_volume": 741582
+      "tmf_ratio": null,
+      "tmf_retail_net": null,
+      "tmf_total_oi": null,
+      "tmf_close": null,
+      "tmf_volume": null
     },
     {
       "date": "2026-12-17",
@@ -10657,11 +10657,11 @@
       "mtx_total_oi": 24220,
       "mtx_close": 38530,
       "mtx_volume": 264260,
-      "tmf_ratio": 13.09,
-      "tmf_retail_net": 9371,
-      "tmf_total_oi": 71597,
-      "tmf_close": 38526,
-      "tmf_volume": 569791
+      "tmf_ratio": null,
+      "tmf_retail_net": null,
+      "tmf_total_oi": null,
+      "tmf_close": null,
+      "tmf_volume": null
     },
     {
       "date": "2026-12-18",
@@ -10670,11 +10670,11 @@
       "mtx_total_oi": 24152,
       "mtx_close": 38745,
       "mtx_volume": 294770,
-      "tmf_ratio": 29.5,
-      "tmf_retail_net": 20074,
-      "tmf_total_oi": 68054,
-      "tmf_close": 38751,
-      "tmf_volume": 624335
+      "tmf_ratio": null,
+      "tmf_retail_net": null,
+      "tmf_total_oi": null,
+      "tmf_close": null,
+      "tmf_volume": null
     }
   ]
 }

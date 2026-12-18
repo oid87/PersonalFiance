@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T16:14:31Z",
+ "generated": "2026-12-18T18:29:26Z",
  "expected": "2026-12-18",
  "rows": [
   {
@@ -48,11 +48,11 @@
    "expected": "2026-12-18",
    "lag": 1,
    "pending": [],
-   "state": "behind",
-   "cause": "source",
+   "state": "failed",
+   "cause": "format",
    "seen": "2026-12-18T16:14:31Z",
    "note": null,
-   "msg": null,
+   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
    "gaps": [],
    "alert": true
   },
@@ -66,11 +66,11 @@
    "expected": "2026-12-18",
    "lag": 1,
    "pending": [],
-   "state": "behind",
-   "cause": "source",
+   "state": "failed",
+   "cause": "format",
    "seen": "2026-12-18T16:14:31Z",
    "note": null,
-   "msg": null,
+   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
    "gaps": [],
    "alert": true
   },
@@ -84,11 +84,11 @@
    "expected": "2026-12-18",
    "lag": 1,
    "pending": [],
-   "state": "behind",
-   "cause": "source",
+   "state": "failed",
+   "cause": "format",
    "seen": "2026-12-18T16:14:31Z",
    "note": null,
-   "msg": null,
+   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
    "gaps": [],
    "alert": true
   },
@@ -102,11 +102,11 @@
    "expected": "2026-12-18",
    "lag": 1,
    "pending": [],
-   "state": "behind",
-   "cause": "source",
+   "state": "failed",
+   "cause": "format",
    "seen": "2026-12-18T16:14:31Z",
    "note": null,
-   "msg": null,
+   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
    "gaps": [],
    "alert": true
   },
@@ -120,11 +120,11 @@
    "expected": "2026-12-18",
    "lag": 1,
    "pending": [],
-   "state": "behind",
-   "cause": "source",
+   "state": "failed",
+   "cause": "format",
    "seen": "2026-12-18T16:14:31Z",
    "note": null,
-   "msg": null,
+   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
    "gaps": [],
    "alert": true
   },
@@ -155,62 +155,62 @@
   {
    "key": "tw50",
    "name": "臺灣50 市場廣度",
-   "state": "behind",
-   "cause": "source",
+   "state": "failed",
+   "cause": "format",
    "latest": "2026-12-17",
    "expected": "2026-12-18",
    "lag": 1,
    "backfill": true,
-   "msg": null
+   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   {
    "key": "twse",
    "name": "上市市場廣度",
-   "state": "behind",
-   "cause": "source",
+   "state": "failed",
+   "cause": "format",
    "latest": "2026-12-17",
    "expected": "2026-12-18",
    "lag": 1,
    "backfill": true,
-   "msg": null
+   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   {
    "key": "tpex",
    "name": "上櫃市場廣度",
-   "state": "behind",
-   "cause": "source",
+   "state": "failed",
+   "cause": "format",
    "latest": "2026-12-17",
    "expected": "2026-12-18",
    "lag": 1,
    "backfill": true,
-   "msg": null
+   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   {
    "key": "margin",
    "name": "融資餘額與買賣",
-   "state": "behind",
-   "cause": "source",
+   "state": "failed",
+   "cause": "format",
    "latest": "2026-12-17",
    "expected": "2026-12-18",
    "lag": 1,
    "backfill": true,
-   "msg": null
+   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   {
    "key": "ld",
    "name": "跌停與買盤（跌停家數、收盤無委買）",
-   "state": "behind",
-   "cause": "source",
+   "state": "failed",
+   "cause": "format",
    "latest": "2026-12-17",
    "expected": "2026-12-18",
    "lag": 1,
    "backfill": true,
-   "msg": null
+   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   }
  ],
  "run": {
-  "id": "50332612236",
-  "url": "https://github.com/oid87/PersonalFiance/actions/runs/50332612236",
+  "id": "50358759920",
+  "url": "https://github.com/oid87/PersonalFiance/actions/runs/50358759920",
   "job": "tw"
  },
  "note": "各來源狀態是排程執行當下判斷的；頁面會另外用現在時間檢查這份檔案本身是不是太久沒更新。"
