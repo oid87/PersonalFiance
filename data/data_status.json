@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T18:29:26Z",
+ "generated": "2026-12-19T01:50:04Z",
  "expected": "2026-12-18",
  "rows": [
   {
@@ -48,13 +48,13 @@
    "expected": "2026-12-18",
    "lag": 1,
    "pending": [],
-   "state": "failed",
-   "cause": "format",
+   "state": "waiting",
+   "cause": null,
    "seen": "2026-12-18T16:14:31Z",
    "note": null,
-   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "msg": null,
    "gaps": [],
-   "alert": true
+   "alert": false
   },
   {
    "key": "twse",
@@ -66,13 +66,13 @@
    "expected": "2026-12-18",
    "lag": 1,
    "pending": [],
-   "state": "failed",
-   "cause": "format",
+   "state": "waiting",
+   "cause": null,
    "seen": "2026-12-18T16:14:31Z",
    "note": null,
-   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "msg": null,
    "gaps": [],
-   "alert": true
+   "alert": false
   },
   {
    "key": "tpex",
@@ -84,13 +84,13 @@
    "expected": "2026-12-18",
    "lag": 1,
    "pending": [],
-   "state": "failed",
-   "cause": "format",
+   "state": "waiting",
+   "cause": null,
    "seen": "2026-12-18T16:14:31Z",
    "note": null,
-   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "msg": null,
    "gaps": [],
-   "alert": true
+   "alert": false
   },
   {
    "key": "margin",
@@ -102,13 +102,13 @@
    "expected": "2026-12-18",
    "lag": 1,
    "pending": [],
-   "state": "failed",
-   "cause": "format",
+   "state": "waiting",
+   "cause": null,
    "seen": "2026-12-18T16:14:31Z",
    "note": null,
-   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "msg": null,
    "gaps": [],
-   "alert": true
+   "alert": false
   },
   {
    "key": "ld",
@@ -120,13 +120,13 @@
    "expected": "2026-12-18",
    "lag": 1,
    "pending": [],
-   "state": "failed",
-   "cause": "format",
+   "state": "waiting",
+   "cause": null,
    "seen": "2026-12-18T16:14:31Z",
    "note": null,
-   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "msg": null,
    "gaps": [],
-   "alert": true
+   "alert": false
   },
   {
    "key": "intraday",
@@ -151,67 +151,11 @@
    "alert": false
   }
  ],
- "alerts": [
-  {
-   "key": "tw50",
-   "name": "臺灣50 市場廣度",
-   "state": "failed",
-   "cause": "format",
-   "latest": "2026-12-17",
-   "expected": "2026-12-18",
-   "lag": 1,
-   "backfill": true,
-   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
-  },
-  {
-   "key": "twse",
-   "name": "上市市場廣度",
-   "state": "failed",
-   "cause": "format",
-   "latest": "2026-12-17",
-   "expected": "2026-12-18",
-   "lag": 1,
-   "backfill": true,
-   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
-  },
-  {
-   "key": "tpex",
-   "name": "上櫃市場廣度",
-   "state": "failed",
-   "cause": "format",
-   "latest": "2026-12-17",
-   "expected": "2026-12-18",
-   "lag": 1,
-   "backfill": true,
-   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
-  },
-  {
-   "key": "margin",
-   "name": "融資餘額與買賣",
-   "state": "failed",
-   "cause": "format",
-   "latest": "2026-12-17",
-   "expected": "2026-12-18",
-   "lag": 1,
-   "backfill": true,
-   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
-  },
-  {
-   "key": "ld",
-   "name": "跌停與買盤（跌停家數、收盤無委買）",
-   "state": "failed",
-   "cause": "format",
-   "latest": "2026-12-17",
-   "expected": "2026-12-18",
-   "lag": 1,
-   "backfill": true,
-   "msg": "requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
-  }
- ],
+ "alerts": [],
  "run": {
-  "id": "50358759920",
-  "url": "https://github.com/oid87/PersonalFiance/actions/runs/50358759920",
-  "job": "tw"
+  "id": "50427698740",
+  "url": "https://github.com/oid87/PersonalFiance/actions/runs/50427698740",
+  "job": "monitor"
  },
  "note": "各來源狀態是排程執行當下判斷的；頁面會另外用現在時間檢查這份檔案本身是不是太久沒更新。"
 }
