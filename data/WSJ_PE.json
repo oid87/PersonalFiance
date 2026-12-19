@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "note": "WSJ 官方指數級 PE 快照(週更,週五 as-of)。fpe=forward、tpe=trailing、yld=殖利率。ticker: INX=S&P500, RIXF=NASDAQ100, RUT=Russell2000, DJI/DJT/DJU=道瓊三指數。不可重生史料。",
   "data": [
     {
@@ -2794,6 +2794,48 @@
       "fpe": 23.8653805749241,
       "tpe": 17.82,
       "yld": 3.01
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "DJI",
+      "fpe": 18.1518933700034,
+      "tpe": 19.13,
+      "yld": 1.62
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "DJT",
+      "fpe": 24.1036730945291,
+      "tpe": 26.72,
+      "yld": 1.33
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "DJU",
+      "fpe": 23.5143222203149,
+      "tpe": 17.94,
+      "yld": 2.99
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "INX",
+      "fpe": 16.98,
+      "tpe": 20.37,
+      "yld": 1.18
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "RIXF",
+      "fpe": 17.82,
+      "tpe": 28.87,
+      "yld": 0.69
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "RUT",
+      "fpe": 26.74,
+      "tpe": 19.89,
+      "yld": 1.67
     }
   ]
 }
