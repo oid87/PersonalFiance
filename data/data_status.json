@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T21:59:47Z",
+ "generated": "2026-12-22T03:39:25Z",
  "expected": "2026-12-21",
  "rows": [
   {
@@ -30,8 +30,8 @@
    "expected": "2026-12-21",
    "lag": 1,
    "pending": [],
-   "state": "behind",
-   "cause": "source",
+   "state": "waiting",
+   "cause": null,
    "seen": "2026-12-18T16:14:31Z",
    "note": "和加權指數對齊同一個日期軸，指數那一列還沒到時這裡也不會前進。",
    "msg": null,
@@ -153,9 +153,9 @@
  ],
  "alerts": [],
  "run": {
-  "id": "50906897842",
-  "url": "https://github.com/oid87/PersonalFiance/actions/runs/50906897842",
-  "job": "tw"
+  "id": "50964936079",
+  "url": "https://github.com/oid87/PersonalFiance/actions/runs/50964936079",
+  "job": "monitor"
  },
  "note": "各來源狀態是排程執行當下判斷的；頁面會另外用現在時間檢查這份檔案本身是不是太久沒更新。"
 }
