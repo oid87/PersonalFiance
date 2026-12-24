@@ -1,7 +1,7 @@
 {
   "source": "TAIFEX 三大法人-區分各期貨契約-依日期 (futContractsDateExcel), commodityId=TXF, 外資(及陸資)",
   "note": "incremental refresh from 2026-12-13, existing history preserved",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "data": [
     {
       "date": "2025-07-14",
@@ -990,6 +990,10 @@
     {
       "date": "2026-12-23",
       "tx_foreign_net_oi": -98603
+    },
+    {
+      "date": "2026-12-24",
+      "tx_foreign_net_oi": -99484
     }
   ]
 }
