@@ -758,7 +758,7 @@
       /* 其他頁的圖也一樣：捲到圖時整張在一屏內。多面板圖（3 個以上，或下方面板標籤密的）壓縮會重疊，
          保留原高度、改用放大圖表 */
       .tab-section :is(div[id*="chart"], #ul-corridor, #ul-buffer, #ul-supply, #struct-vpvr):not(#aaii-chart, #twsent-chart,
-        #twsent-chips-chart, #penta-chart, #marginalert-chart, #vs-chart, #pos-chart, #nonnormalhist-res-chart, #nonnormalhist-temp-chart, #nonnormalhist-chart, #nonnormalhist-us-chart, #uscap-chart, #tqqqflow-chart, #tsi-chart, #vixspike-main-chart, #panicentry-main-chart, #breadthwarn-main-chart, #marketrisklab-main-chart, #breadthwarn-case-chart, #breadthwarn-caseliq-chart,
+        #twsent-chips-chart, #penta-chart, #marginalert-chart, #vs-chart, #pos-chart, #nonnormalhist-res-chart, #nonnormalhist-temp-chart, #nonnormalhist-chart, #nonnormalhist-us-chart, #uscap-chart, #tqqqflow-chart, #tsi-chart, #vixspike-main-chart, #zweig-tw-chart, #zweig-us-chart, #panicentry-main-chart, #breadthwarn-main-chart, #marketrisklab-main-chart, #breadthwarn-case-chart, #breadthwarn-caseliq-chart,
         #kelly-chart, #roc4-chart, #val-chart) {
         max-height: calc(100dvh - 16px);
       }
@@ -1512,6 +1512,47 @@
   #tab-vixspike .vixspike-chart--main { height:540px; min-height:480px; }
   #tab-vixspike .vixspike-chart { height:320px; }
   #tab-vixspike .vixspike-chart--short { height:260px; }
+}
+
+/* ── Zweig 廣度推力（zweig）── */
+#tab-zweig { padding:0 16px 16px; box-sizing:border-box; }
+@media (max-width:600px) { #tab-zweig { padding:0 12px 12px; } }
+#tab-zweig .zweig-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 12px; padding:12px 0 4px; }
+#tab-zweig .zweig-head .section-title { font-size:19px; padding:0; border-top:0; margin:0; }
+#tab-zweig .zweig-head .status { border-top:0; padding:0; }
+#tab-zweig #zweig-status:empty { display:none; }
+#tab-zweig .zweig-note { color:var(--muted); font-size:13px; line-height:1.6; margin:4px 0 8px; }
+#tab-zweig .zweig-h { margin:22px 0 6px; font-size:17px; }
+#tab-zweig .zweig-now { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin:8px 0; }
+#tab-zweig .zweig-card { padding:10px 14px; border:1px solid var(--border); border-left:4px solid var(--muted); border-radius:6px; background:var(--panel); font-size:14px; line-height:1.7; }
+#tab-zweig .zweig-card--countdown { border-left-color:#f0883e; }
+#tab-zweig .zweig-card--fired { border-left-color:#ef4444; }
+#tab-zweig .zweig-card h3 { margin:0; font-size:14px; font-weight:600; color:var(--muted); }
+#tab-zweig .zweig-state { font-size:20px; font-weight:700; line-height:1.4; }
+#tab-zweig .zweig-params { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px 18px; margin:10px 0; }
+#tab-zweig .zweig-param { display:block; color:var(--muted); font-size:13px; }
+#tab-zweig .zweig-param select { display:block; min-width:96px; min-height:36px; margin-top:4px; padding:2px 8px; border:1px solid var(--border); border-radius:6px; background:var(--panel); color:var(--text); font-size:16px; font-variant-numeric:tabular-nums; }
+#tab-zweig .chip-row { display:flex; flex-wrap:wrap; gap:6px; }
+#tab-zweig .zweig-chart { width:100%; height:480px; margin:8px 0; }
+#tab-zweig table { border-collapse:collapse; width:100%; max-width:820px; font-size:14px; }
+#tab-zweig th, #tab-zweig td { padding:5px 8px; text-align:right; border-bottom:1px solid var(--border); white-space:nowrap; font-variant-numeric:tabular-nums; }
+#tab-zweig th:first-child, #tab-zweig td:first-child { text-align:left; }
+#tab-zweig thead th { color:var(--muted); font-weight:600; }
+#tab-zweig tr.zweig-on > * { background:color-mix(in srgb, #f0883e 16%, transparent); }
+#tab-zweig .table-scroll { max-width:100%; overflow-x:auto; margin:4px 0 10px; }
+#tab-zweig .zweig-events { max-height:420px; overflow-y:auto; }
+#tab-zweig .zweig-up { color:#ef4444; }
+#tab-zweig .zweig-down { color:#3fb950; }
+#tab-zweig .zweig-details { margin:12px 0; font-size:14px; line-height:1.7; }
+#tab-zweig .zweig-details summary { cursor:pointer; font-weight:600; }
+#tab-zweig .zweig-details ul { margin:4px 0 4px 20px; padding:0; }
+@media (max-width: 600px) {
+  #tab-zweig .zweig-now { grid-template-columns:minmax(0, 1fr); }
+  #tab-zweig .zweig-chart { height:420px; }
+  #tab-zweig table { font-size:12.5px; }
+  #tab-zweig th, #tab-zweig td { padding:6px 3px; }
+  #tab-zweig .zweig-param { flex:1 1 40%; }
+  #tab-zweig .zweig-param select { width:100%; min-height:44px; }
 }
 
 /* 恐懼貪婪七分項 */

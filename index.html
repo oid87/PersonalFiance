@@ -3880,6 +3880,54 @@
     </details>
   </section>
 
+  <section id="tab-zweig" class="tab-section" hidden>
+    <header class="zweig-head"><h2 class="section-title">Zweig 廣度推力</h2><span id="zweig-asof" class="status"></span></header>
+    <p id="zweig-status" class="status" role="status" aria-live="polite">載入中…</p>
+    <p class="zweig-note">看反彈時有多少股票一起漲。<b>Zweig 線</b>＝上漲家數占比的 10 日平均；先掉到 <b>40% 以下</b>，再於 <b>10 個交易日內升到 61.5% 以上</b>，叫「推力成立」。這是描述反彈有多廣，不是買進訊號。</p>
+    <div id="zweig-now" class="zweig-now" aria-live="polite"></div>
+
+    <h3 class="zweig-h">台股（上市＋上櫃）</h3>
+    <div class="zweig-params" role="group" aria-label="台股參數">
+      <div><span class="zweig-param">快選</span><div id="zweig-preset" class="chip-row"><span class="chip active" data-zweig-preset="orig">原版 40／61.5</span><span class="chip" data-zweig-preset="tw">放寬 40／58</span></div></div>
+      <label class="zweig-param">低檔線<select id="zweig-lo"></select></label>
+      <label class="zweig-param">高檔線<select id="zweig-hi"></select></label>
+      <label class="zweig-param">期限（交易日）<select id="zweig-win"></select></label>
+      <label class="zweig-param">平均天數<select id="zweig-len"></select></label>
+    </div>
+    <p class="zweig-note">上格＝加權指數，下格＝Zweig 線。橘色塊＝倒數中（越深代表剩越少天），紅線＝推力成立。</p>
+    <div id="zweig-tw-chart" class="zweig-chart" role="img" aria-label="台股：上格加權指數、下格 Zweig 線，標出倒數期間與推力成立日"></div>
+
+    <h3 class="zweig-h">台股：成立之後，有比平常好嗎</h3>
+    <div id="zweig-verdict" class="zweig-note" aria-live="polite"></div>
+    <div id="zweig-stats" class="table-scroll" tabindex="0" aria-label="台股推力成立後報酬"></div>
+    <h3 class="zweig-h">台股：換一條高檔線會怎樣</h3>
+    <p class="zweig-note">只換高檔線，其他參數不變，看成立後 60 個交易日。橘底＝目前設定。只有某一格特別好看，多半是次數太少。</p>
+    <div id="zweig-scan" class="table-scroll" tabindex="0" aria-label="不同高檔線的結果"></div>
+    <h3 class="zweig-h">台股：每一次成立</h3>
+    <p class="zweig-note">天數＝從最後一次低於低檔線到成立花幾個交易日；最低＝這一輪 Zweig 線的最低值；後三欄＝成立後的指數漲跌。</p>
+    <div id="zweig-events" class="table-scroll zweig-events" tabindex="0" aria-label="台股推力成立日明細"></div>
+
+    <h3 class="zweig-h">S&amp;P 500 對照（固定用原版 40／61.5）</h3>
+    <p class="zweig-note">只算 S&amp;P 500 的 500 檔，不是原版的紐約證交所全部股票，成立日可能不同。上面的台股參數不影響這裡。</p>
+    <div id="zweig-us-chart" class="zweig-chart" role="img" aria-label="S&amp;P 500：上格指數、下格 Zweig 線，標出倒數期間與推力成立日"></div>
+    <div id="zweig-us-verdict" class="zweig-note"></div>
+    <div id="zweig-us-stats" class="table-scroll" tabindex="0" aria-label="S&amp;P 500 推力成立後報酬"></div>
+    <div id="zweig-us-events" class="table-scroll zweig-events" tabindex="0" aria-label="S&amp;P 500 推力成立日明細"></div>
+
+    <details class="zweig-details">
+      <summary>口徑與限制</summary>
+      <ul>
+        <li><b>上漲家數占比</b>：上漲 ÷（上漲＋下跌），漲停、跌停都算在內，平盤不算。Zweig 線是它的指數移動平均（EMA）。</li>
+        <li><b>倒數</b>：從最後一次低於低檔線那天起算，途中再跌破就重新算；一輪只標記一次成立。</li>
+        <li><b>台股範圍</b>：上市＋上櫃，2013 年起。網路上的 XQ 腳本預設只算上市（TSE.TW），數值會有小差距。</li>
+        <li><b>美股範圍</b>：用現在的 S&amp;P 500 成分股回推，2015-12 起，被剔除的公司不在內。例：2025 年 4 月這裡到第 11 天（4/24）才升到 61.6%，超過期限，所以不算成立。</li>
+        <li><b>報酬</b>：成立日收盤起算的指數漲跌，不含息。「平常」＝同一段期間隨便挑一天。成立日靠得近時報酬會重疊。</li>
+        <li><b>門檻</b>：40 與 61.5 是替紐約證交所訂的。台股有漲跌幅限制，股票組成也不同，不一定適用。</li>
+        <li><b>更新</b>：收盤後資料，沒有盤中數值。</li>
+      </ul>
+    </details>
+  </section>
+
   <section id="tab-breadthwarn" class="tab-section" hidden>
     <header class="breadthwarn-head"><h2 class="section-title">市場廣度與流動性預警</h2><span id="breadthwarn-asof" class="status"></span></header>
     <p id="breadthwarn-status" class="status" role="status" aria-live="polite">載入中…</p>

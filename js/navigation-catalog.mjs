@@ -17,7 +17,7 @@ export const CATEGORIES = [
     { id: 'p-relstrength', label: '相對強度', views: [
       view('relstrength', 'NDX相對強度'), view('mag7spy', '七巨頭相對強度')] },
     { id: 'p-breadth', label: '市場廣度', views: [
-      view('breadth', '市場廣度'), view('twbreadthls', '台股多空家數')] },
+      view('breadth', '市場廣度'), view('twbreadthls', '台股多空家數'), view('zweig', 'Zweig廣度推力')] },
   ] },
   { id: 'macro', label: '總經與景氣', pages: [
     { id: 'p-cycle', label: '景氣', views: [view('twcycle', '景氣燈號'), view('macro', '宏觀')] },
@@ -127,6 +127,7 @@ const ALIASES = {
   twchips: ['台灣', '台股'], twsectorflow: ['台灣', '台股'],
   twforeign: ['台灣', '台股', '外資', '買賣超', '三大法人'],
   twbreadthls: ['台灣', '台股', '多空', '家數', '紫線', 'breadth'],
+  zweig: ['Zweig', 'Breadth Thrust', 'ZBT', '廣度推力', '推力', '上漲家數', '漲跌家數', '倒數', '台股', 'S&P 500'],
   twcycle: ['台灣', '台股'], twcrash: ['台灣', '台股'],
   twforeignshort: ['台灣', '台股', '外資', '空單', '期貨'],
   taifex_foreign_oi: ['台灣', '台股'], marginheat: ['融資', '台灣', '台股'],
