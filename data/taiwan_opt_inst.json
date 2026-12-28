@@ -1,7 +1,7 @@
 {
   "source": "TAIFEX 三大法人-選擇權買賣權分計-依日期 (callsAndPutsDateDown), 臺指選擇權",
   "note": "各身份別 CALL/PUT 未平倉口數買賣淨額(口). 正=淨買方(買進未平倉>賣出未平倉). 外資 CALL 淨額為主要觀察值. 期交所僅提供滾動3年查詢視窗, 更早歷史靠本檔累積保存.",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "data": [
     {
       "date": "2023-08-04",
@@ -7427,6 +7427,15 @@
       "put_dealer": -3571,
       "put_trust": 254,
       "put_foreign": -261
+    },
+    {
+      "date": "2026-12-28",
+      "call_dealer": 6917,
+      "call_trust": -21500,
+      "call_foreign": 9749,
+      "put_dealer": -3419,
+      "put_trust": 14,
+      "put_foreign": -25
     }
   ]
 }
