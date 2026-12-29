@@ -1774,8 +1774,8 @@
         "margin_yoy": -26.1576,
         "excess": -26.9751,
         "action_point": false,
-        "m1b_yoy": 2.2,
-        "m2_yoy": 3.32
+        "m1b_yoy": null,
+        "m2_yoy": null
       },
       {
         "date": "2025-06-01",
@@ -1936,14 +1936,14 @@
         "margin_yoy": 35.9039,
         "excess": -12.9372,
         "action_point": false,
-        "m1b_yoy": null,
-        "m2_yoy": null
+        "m1b_yoy": 3.58,
+        "m2_yoy": 5.77
       },
       {
         "date": "2026-12-01",
         "index_yoy": 34.2694,
-        "margin_yoy": 21.6418,
-        "excess": -12.6276,
+        "margin_yoy": 21.8718,
+        "excess": -12.3975,
         "action_point": false,
         "m1b_yoy": null,
         "m2_yoy": null
