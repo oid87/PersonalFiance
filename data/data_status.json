@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T23:50:38Z",
+ "generated": "2026-12-29T04:31:52Z",
  "expected": "2026-12-28",
  "rows": [
   {
@@ -153,9 +153,9 @@
  ],
  "alerts": [],
  "run": {
-  "id": "52408546916",
-  "url": "https://github.com/oid87/PersonalFiance/actions/runs/52408546916",
-  "job": "tw"
+  "id": "52449283590",
+  "url": "https://github.com/oid87/PersonalFiance/actions/runs/52449283590",
+  "job": "monitor"
  },
  "note": "各來源狀態是排程執行當下判斷的；頁面會另外用現在時間檢查這份檔案本身是不是太久沒更新。"
 }
