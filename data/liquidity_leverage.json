@@ -1942,8 +1942,8 @@
       {
         "date": "2026-12-01",
         "index_yoy": 32.7239,
-        "margin_yoy": 21.8718,
-        "excess": -10.8521,
+        "margin_yoy": 22.3814,
+        "excess": -10.3425,
         "action_point": false,
         "m1b_yoy": null,
         "m2_yoy": null
@@ -7273,6 +7273,15 @@
         "index_yoy": 19.5345,
         "margin_yoy": 13.198,
         "excess": -6.3365,
+        "action_point": false,
+        "m1_yoy": null,
+        "m2_yoy": null
+      },
+      {
+        "date": "2026-12-01",
+        "index_yoy": 20.6922,
+        "margin_yoy": 9.9343,
+        "excess": -10.7579,
         "action_point": false,
         "m1_yoy": null,
         "m2_yoy": null
