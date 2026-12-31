@@ -1942,8 +1942,8 @@
       {
         "date": "2026-12-01",
         "index_yoy": 33.5903,
-        "margin_yoy": 22.3814,
-        "excess": -11.2089,
+        "margin_yoy": 22.8502,
+        "excess": -10.7401,
         "action_point": false,
         "m1b_yoy": null,
         "m2_yoy": null
@@ -7279,9 +7279,9 @@
       },
       {
         "date": "2026-12-01",
-        "index_yoy": 20.6922,
+        "index_yoy": 21.2974,
         "margin_yoy": 9.9343,
-        "excess": -10.7579,
+        "excess": -11.3631,
         "action_point": false,
         "m1_yoy": null,
         "m2_yoy": null
