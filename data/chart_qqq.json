@@ -77,7 +77,8 @@
     "2026-12-25",
     "2026-12-29",
     "2026-12-30",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
   ],
   "datasets": [
     {
@@ -160,7 +161,8 @@
         20.53,
         20.33,
         20.17,
-        20.01
+        20.01,
+        19.76
       ],
       "spanGaps": false
     },
@@ -244,13 +246,15 @@
         19.24,
         19.12,
         18.96,
-        18.77
+        18.77,
+        18.53
       ],
       "spanGaps": false
     },
     {
       "label": "5y avg",
       "data": [
+        null,
         null,
         null,
         null,
@@ -415,6 +419,7 @@
         null,
         null,
         null,
+        null,
         null
       ],
       "borderDash": [
@@ -432,7 +437,7 @@
     "price_asof_note": "date 是腳本執行日；股價/EPS 實際反映的交易日記錄在每筆entry 的 price_asof（通常是執行日的前一個交易日收盤，遇連假/週末會差更多天，兩者各自記錄、不假設固定關係）。",
     "holdings_source": "slickcharts.com/nasdaq100 (NDX index weights)",
     "series_start": "2026-09-06",
-    "points": 78,
+    "points": 79,
     "avg_5y_available_after": 1260,
     "avg_10y_available_after": 2520,
     "note": "Invesco holdings 端點被擋，改用 NDX 指數權重（QQQ 完全複製）。"
