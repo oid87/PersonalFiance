@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T03:28:01Z",
+ "generated": "2027-01-01T18:03:18Z",
  "expected": "2026-12-31",
  "rows": [
   {
@@ -11,8 +11,10 @@
    "latest": "2026-12-31",
    "expected": "2026-12-31",
    "lag": 0,
-   "pending": [],
-   "state": "ok",
+   "pending": [
+    "2027-01-01"
+   ],
+   "state": "waiting",
    "cause": null,
    "seen": "2026-12-31T17:50:46Z",
    "note": "Yahoo 常在隔天清晨才補上當天那一列，所以夜間排程後落後 1 個交易日算正常。",
@@ -29,8 +31,10 @@
    "latest": "2026-12-31",
    "expected": "2026-12-31",
    "lag": 0,
-   "pending": [],
-   "state": "ok",
+   "pending": [
+    "2027-01-01"
+   ],
+   "state": "waiting",
    "cause": null,
    "seen": "2026-12-31T17:50:46Z",
    "note": "和加權指數對齊同一個日期軸，指數那一列還沒到時這裡也不會前進。",
@@ -44,13 +48,15 @@
    "src": "Yahoo Finance 成分股日線（本頁自算）",
    "cadence": "每個交易日收盤後",
    "backfill": true,
-   "latest": "2026-12-30",
+   "latest": "2026-12-31",
    "expected": "2026-12-31",
-   "lag": 1,
-   "pending": [],
+   "lag": 0,
+   "pending": [
+    "2027-01-01"
+   ],
    "state": "waiting",
    "cause": null,
-   "seen": "2026-12-31T17:50:46Z",
+   "seen": "2027-01-01T18:03:18Z",
    "note": null,
    "msg": null,
    "gaps": [],
@@ -62,13 +68,15 @@
    "src": "Yahoo Finance 上市個股日線（本頁自算）",
    "cadence": "每個交易日收盤後",
    "backfill": true,
-   "latest": "2026-12-30",
+   "latest": "2026-12-31",
    "expected": "2026-12-31",
-   "lag": 1,
-   "pending": [],
+   "lag": 0,
+   "pending": [
+    "2027-01-01"
+   ],
    "state": "waiting",
    "cause": null,
-   "seen": "2026-12-31T17:50:46Z",
+   "seen": "2027-01-01T18:03:18Z",
    "note": null,
    "msg": null,
    "gaps": [],
@@ -80,13 +88,15 @@
    "src": "Yahoo Finance 上櫃個股日線（本頁自算）",
    "cadence": "每個交易日收盤後",
    "backfill": true,
-   "latest": "2026-12-30",
+   "latest": "2026-12-31",
    "expected": "2026-12-31",
-   "lag": 1,
-   "pending": [],
+   "lag": 0,
+   "pending": [
+    "2027-01-01"
+   ],
    "state": "waiting",
    "cause": null,
-   "seen": "2026-12-31T17:50:46Z",
+   "seen": "2027-01-01T18:03:18Z",
    "note": null,
    "msg": null,
    "gaps": [],
@@ -98,13 +108,15 @@
    "src": "證交所、櫃買中心信用交易統計",
    "cadence": "每個交易日晚間",
    "backfill": true,
-   "latest": "2026-12-30",
+   "latest": "2026-12-31",
    "expected": "2026-12-31",
-   "lag": 1,
-   "pending": [],
+   "lag": 0,
+   "pending": [
+    "2027-01-01"
+   ],
    "state": "waiting",
    "cause": null,
-   "seen": "2026-12-31T17:50:46Z",
+   "seen": "2027-01-01T18:03:18Z",
    "note": null,
    "msg": null,
    "gaps": [],
@@ -116,13 +128,15 @@
    "src": "Yahoo 日線自算＋證交所、櫃買收盤行情",
    "cadence": "每個交易日收盤後",
    "backfill": true,
-   "latest": "2026-12-30",
+   "latest": "2026-12-31",
    "expected": "2026-12-31",
-   "lag": 1,
-   "pending": [],
+   "lag": 0,
+   "pending": [
+    "2027-01-01"
+   ],
    "state": "waiting",
    "cause": null,
-   "seen": "2026-12-31T17:50:46Z",
+   "seen": "2027-01-01T18:03:18Z",
    "note": null,
    "msg": null,
    "gaps": [],
@@ -137,8 +151,10 @@
    "latest": "2026-12-31",
    "expected": "2026-12-31",
    "lag": 0,
-   "pending": [],
-   "state": "ok",
+   "pending": [
+    "2027-01-01"
+   ],
+   "state": "waiting",
    "cause": null,
    "seen": "2026-12-31T17:50:46Z",
    "note": "下載點只提供最新一個交易日，錯過就無法回補，缺的日子會一直標示為缺漏。",
@@ -153,9 +169,9 @@
  ],
  "alerts": [],
  "run": {
-  "id": "53082190765",
-  "url": "https://github.com/oid87/PersonalFiance/actions/runs/53082190765",
-  "job": "monitor"
+  "id": "53175764844",
+  "url": "https://github.com/oid87/PersonalFiance/actions/runs/53175764844",
+  "job": "tw"
  },
  "note": "各來源狀態是排程執行當下判斷的；頁面會另外用現在時間檢查這份檔案本身是不是太久沒更新。"
 }
